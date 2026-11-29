@@ -1,814 +1,229 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#2d4f72">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+<title>Quintette Atout Vent — Musique de chambre au Havre</title>
 <meta name="description" content="Le Quintette Atout Vent est un ensemble de musique de chambre basé au Havre, dédié au répertoire du quintette à vent : flûte, hautbois, clarinette, cor et basson. Concerts en Normandie, participation libre.">
-<meta name="keywords" content="quintette à vent, musique de chambre, Le Havre, Normandie, concert, flûte, hautbois, clarinette, cor, basson, Sandouville, Abbaye de Graville">
 <meta name="author" content="Quintette Atout Vent">
 <meta name="robots" content="index, follow">
-<meta name="geo.region" content="FR-NOR">
-<meta name="geo.placename" content="Le Havre">
-<meta property="og:title" content="Quintette Atout Vent — Musique de chambre au Havre">
-<meta property="og:description" content="Ensemble de musique de chambre dédié au quintette à vent. Concerts en Normandie, entrée libre.">
-<meta property="og:image" content="logo atout vent.svg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Affiche du Quintette Atout Vent, ensemble de musique de chambre au Havre">
-<meta property="og:url" content="https://quintetteatoutvent.github.io">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
+<meta name="geo.region" content="FR-NOR"><meta name="geo.placename" content="Le Havre">
 <link rel="canonical" href="https://quintetteatoutvent.github.io/">
-<title>Quintette Atout Vent — Musique de chambre au Havre</title>
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --teal:#2d4f72;--teal2:#1a2d4a;--green:#4a7a9b;--gray:#2c3d52;
-  --light:#eef2f5;--white:#f5f8fa;--dark:#162033;--mist:#d8e2ea;--accent:#8fa8b8;
-}
-html{scroll-behavior:smooth;}
-body{font-family:'Montserrat',sans-serif;background:var(--white);color:var(--dark);overflow-x:hidden;}
-
-@media (hover:hover) and (pointer:fine){
-  *{cursor:none !important;}
-  #cursor-arrow,#cursor-hand{position:fixed;pointer-events:none;z-index:99999;width:24px;height:28px;top:0;left:0;}
-  #cursor-hand{display:none;}
-}
-@media (hover:none),(pointer:coarse){#cursor-arrow,#cursor-hand{display:none !important;}}
-
-.transition-overlay{
-  position:fixed;top:0;left:0;width:100%;height:100vh;
-  background:var(--teal);z-index:10000;
-  transform:translateY(100%);pointer-events:none;will-change:transform;
-}
-
-/* ─── NAV ─── */
-nav{
-  position:fixed;top:0;width:100%;z-index:100;
-  display:flex;justify-content:space-between;align-items:center;
-  padding:1rem 5%;
-  background:rgba(100,133,155,0.90);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid rgba(255,255,255,0.12);
-}
-.logo{
-  display:flex;align-items:center;gap:.6rem;
-  font-family:'Cormorant Garamond',serif;font-size:1.3rem;
-  font-weight:600;color:rgba(255,255,255,0.92);
-  letter-spacing:3px;text-transform:uppercase;line-height:1.1;
-  text-decoration:none;
-}
-.logo-img{height:44px;width:44px;object-fit:contain;flex-shrink:0;}
-.logo-text{display:flex;flex-direction:column;}
-.logo-text span{display:block;font-size:.65rem;letter-spacing:6px;font-weight:300;color:rgba(255,255,255,0.58);}
-
-.nav-links{display:flex;gap:1.5rem;list-style:none;}
-.nav-links a{
-  color:rgba(255,255,255,0.85);text-decoration:none;
-  font-size:.68rem;letter-spacing:2px;text-transform:uppercase;transition:color .3s;
-}
-.nav-links a:hover{color:#ffffff;}
-
-.hamburger{
-  display:none;flex-direction:column;gap:5px;
-  background:none;border:none;padding:.6rem;z-index:200;
-  min-width:44px;min-height:44px;
-  align-items:center;justify-content:center;
-}
-.hamburger span{display:block;width:24px;height:2px;background:rgba(255,255,255,0.85);border-radius:2px;transition:transform .35s ease,opacity .25s ease;}
-.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
-.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-
-/* ─── DRAWER ─── */
-.nav-drawer{
-  display:none;position:fixed;inset:0;z-index:150;
-  background:rgba(22,32,51,0.97);
-  flex-direction:column;align-items:center;justify-content:center;gap:0;
-  opacity:0;pointer-events:none;transition:opacity .35s ease;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  overflow-y:auto;
-}
-.nav-drawer.open{opacity:1;pointer-events:all;}
-.nav-drawer a{
-  color:rgba(255,255,255,0.85);text-decoration:none;
-  font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;
-  letter-spacing:4px;text-transform:uppercase;transition:color .25s;
-  padding:.7rem 2rem;display:block;text-align:center;
-  min-height:56px;display:flex;align-items:center;justify-content:center;
-}
-.nav-drawer a:hover,.nav-drawer a:active{color:var(--accent);}
-.nav-drawer-sub{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:1.5rem;padding:0 1rem;}
-.nav-drawer-sub a{
-  font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:2px;
-  color:rgba(255,255,255,0.5);font-weight:400;
-  padding:.6rem 1.2rem;border:1px solid rgba(255,255,255,0.15);border-radius:2px;
-  transition:all .25s;
-}
-.nav-drawer-sub a:active{color:var(--accent);border-color:var(--accent);}
-
-@media(max-width:768px){
-  .nav-links{display:none;}
-  .hamburger{display:flex;}
-  .nav-drawer{display:flex;}
-  nav{padding:.85rem 4%;}
-  .logo-img{height:38px;width:38px;}
-}
-
-/* ─── HERO ─── */
-#hero{
-  min-height:100svh;display:flex;align-items:center;
-  justify-content:center;text-align:center;
-  position:relative;overflow:hidden;
-  background:#7d9fb5;
-}
-.hero-overlay{
-  position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 65% 65% at 68% 42%, rgba(255,255,255,0.22) 0%, transparent 55%),
-    radial-gradient(ellipse 45% 45% at 18% 72%, rgba(255,255,255,0.10) 0%, transparent 50%),
-    linear-gradient(160deg, #9abcce 0%, #7a9fb6 45%, #5f8499 100%);
-}
-.hero-content{
-  position:relative;z-index:2;padding:2rem 1.5rem;
-  width:100%;max-width:1000px;
-  padding-top:calc(80px + 2rem);
-}
-.hero-orn{width:80px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.55),transparent);margin:0 auto 1.5rem;}
-.hero-tag{font-size:.82rem;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,0.72);margin-bottom:1.2rem;}
-h1{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(3rem,9vw,7rem);
-  font-weight:600;line-height:1.0;
-  color:#1a2d4a;
-  margin-bottom:.2rem;letter-spacing:6px;text-transform:uppercase;
-  white-space:nowrap;
-}
-h1 em{font-style:normal;color:#2d4f72;display:block;font-size:.72em;letter-spacing:10px;font-weight:300;white-space:normal;}
-.hero-desc{max-width:600px;margin:1.5rem auto 2.5rem;color:rgba(22,32,51,0.75);font-size:.88rem;line-height:1.9;font-weight:300;}
-.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:.9rem 2rem;min-height:48px;
-  background:transparent;border:1px solid rgba(22,32,51,0.35);color:rgba(22,32,51,0.80);
-  text-decoration:none;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;
-  transition:all .3s;font-family:'Montserrat',sans-serif;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-}
-.btn.filled{background:#2d4f72;border-color:#2d4f72;color:#ffffff;}
-.btn:hover{background:rgba(255,255,255,0.30);border-color:rgba(255,255,255,0.60);color:#1a2d4a;}
-.btn.filled:hover,.btn.filled:active{background:#1a2d4a;border-color:#1a2d4a;color:#ffffff;}
-.btn:active{opacity:.85;}
-
-.scroll-dot{
-  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
-  z-index:2;width:1px;height:50px;
-  background:linear-gradient(to bottom,rgba(255,255,255,0.55),transparent);
-  animation:sd 1.6s ease-in-out infinite;
-}
-@keyframes sd{0%,100%{opacity:0;transform:translateX(-50%) scaleY(0);}50%{opacity:1;transform:translateX(-50%) scaleY(1);}}
-
-/* ─── HERO MOBILE ─── */
-@media(max-width:480px){
-  .hero-content{padding:1.5rem 1.2rem;padding-top:calc(68px + 1.5rem);}
-  .hero-tag{font-size:.6rem;letter-spacing:3px;}
-  h1{white-space:normal;font-size:clamp(2.2rem,11vw,3.2rem);letter-spacing:4px;}
-  h1 em{letter-spacing:6px;font-size:.68em;}
-  .hero-desc{font-size:.82rem;margin:1.2rem auto 2rem;}
-  .hero-btns{flex-direction:column;align-items:stretch;gap:.7rem;max-width:280px;margin:0 auto;}
-  .btn{width:100%;text-align:center;font-size:.68rem;}
-  .scroll-dot{display:none;}
-}
-
-/* ─── SECTIONS ─── */
-section{padding:6rem 5%;}
-.si{max-width:1100px;margin:0 auto;}
-.s-tag{font-size:.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--green);margin-bottom:.5rem;}
-.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:600;margin-bottom:.8rem;color:var(--teal2);}
-.s-line{width:45px;height:2px;background:var(--teal);margin-bottom:2.5rem;}
-
-/* ─── ABOUT ─── */
-#about{background:var(--light);}
-#about .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
-#about .about-grid img{width:100%;display:block;}
-@media(max-width:768px){
-  #about .about-grid{grid-template-columns:1fr;gap:2rem;}
-  #about .about-grid img{max-width:200px;margin:0 auto;}
-  section{padding:4rem 5%;}
-}
-@media(max-width:480px){
-  section{padding:3rem 5%;}
-  #about .about-grid img{max-width:160px;}
-}
-
-/* ─── MEMBRES ─── */
-#membres{background:var(--dark);}
-#membres .s-tag{color:var(--accent);}
-#membres .s-title{color:#e8edf2;}
-
-.carrousel{position:relative;width:100%;overflow:hidden;}
-.carrousel-track{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1);}
-.slide{min-width:100%;display:grid;grid-template-columns:420px 1fr;gap:0;align-items:stretch;}
-.slide-img{position:relative;overflow:hidden;height:520px;}
-.slide-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s ease;}
-.slide:hover .slide-img img{transform:scale(1.03);}
-.slide-content{
-  background:rgba(255,255,255,0.03);
-  border:1px solid rgba(143,168,184,0.12);border-left:none;
-  padding:3rem 3.5rem;display:flex;flex-direction:column;justify-content:center;
-}
-.slide-num{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:300;color:rgba(143,168,184,0.10);line-height:1;margin-bottom:1rem;}
-.slide-inst{font-size:.62rem;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem;}
-.slide-name{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:#e8edf2;margin-bottom:.8rem;line-height:1.1;}
-.slide-line{width:40px;height:1px;background:var(--accent);margin-bottom:1.5rem;}
-.slide-bio{color:rgba(232,237,242,0.58);font-size:.83rem;line-height:1.9;font-weight:300;}
-
-/* ─── CARROUSEL MOBILE ─── */
-@media(max-width:768px){
-  .slide{grid-template-columns:1fr;grid-template-rows:auto 1fr;}
-  .slide-img{height:65vw;max-height:320px;}
-  .slide-img img{object-position:top center;}
-  .slide-content{
-    border:none;border-top:1px solid rgba(143,168,184,0.12);
-    padding:1.5rem 1.2rem 2rem;
-  }
-  .slide-num{font-size:2rem;margin-bottom:.4rem;}
-  .slide-name{font-size:1.6rem;}
-  .slide-bio{font-size:.82rem;line-height:1.8;}
-}
-@media(max-width:480px){
-  .slide-img{height:75vw;}
-  .slide-content{padding:1.2rem 1rem 1.8rem;}
-  .slide-name{font-size:1.4rem;}
-  .slide-bio{font-size:.8rem;}
-}
-
-.carr-nav{display:flex;align-items:center;justify-content:space-between;margin-top:1.5rem;}
-.carr-dots{display:flex;gap:.7rem;align-items:center;}
-.dot{
-  width:6px;height:6px;border-radius:50%;background:rgba(143,168,184,0.25);
-  cursor:pointer;transition:all .3s;
-  position:relative;
-}
-.dot::after{content:'';position:absolute;inset:-8px;border-radius:50%;}
-.dot.active{background:var(--accent);width:24px;border-radius:3px;}
-.carr-btns{display:flex;gap:.8rem;}
-.carr-btn{
-  width:48px;height:48px;border:1px solid rgba(143,168,184,0.3);
-  background:transparent;color:var(--accent);font-size:1.1rem;
-  cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
-}
-.carr-btn:hover{background:var(--accent);color:var(--dark);border-color:var(--accent);}
-.carr-btn:active{background:var(--accent);color:var(--dark);opacity:.8;}
-.carr-counter{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:rgba(232,237,242,0.3);}
-.carr-counter span{color:var(--accent);}
-
-@media(max-width:480px){
-  .carr-btn{width:44px;height:44px;font-size:1rem;}
-  .dot{width:5px;height:5px;}
-  .dot.active{width:16px;}
-  .carr-counter{font-size:1rem;}
-}
-
-/* ─── AGENDA ─── */
-#agenda{background:var(--mist);}
-.agenda-list{display:flex;flex-direction:column;gap:1px;}
-.concert{
-  display:grid;grid-template-columns:120px 1fr auto;
-  align-items:center;gap:2rem;
-  background:var(--white);padding:1.5rem 2rem;
-  border-left:3px solid transparent;transition:border-color .3s,box-shadow .3s;
-}
-.concert:hover{border-left-color:var(--teal);box-shadow:4px 0 20px rgba(45,79,114,0.08);}
-.concert-date{text-align:center;}
-.concert-date .day{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;line-height:1;color:var(--teal);}
-.concert-date .month{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gray);}
-.concert-date .year{font-size:.65rem;color:var(--gray);opacity:.6;}
-.concert-info h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;margin-bottom:.3rem;color:var(--teal2);}
-.concert-info p{font-size:.8rem;color:var(--gray);font-weight:300;}
-.concert-info .lieu{font-size:.72rem;letter-spacing:1px;color:var(--teal);margin-top:.3rem;text-transform:uppercase;}
-.concert-info .prog{font-size:.75rem;color:var(--gray);font-style:italic;margin-top:.3rem;}
-.concert-badge{
-  font-size:.65rem;letter-spacing:2px;text-transform:uppercase;
-  padding:.35rem .9rem;border:1px solid var(--teal);color:var(--teal);
-  white-space:nowrap;align-self:center;
-}
-
-/* ─── AGENDA MOBILE ─── */
-@media(max-width:640px){
-  .concert{
-    grid-template-columns:56px 1fr;
-    grid-template-rows:auto auto;
-    gap:.6rem .8rem;padding:1rem 1rem 1rem 1.2rem;
-    align-items:start;
-  }
-  .concert-date{grid-row:1;grid-column:1;text-align:center;}
-  .concert-info{grid-row:1;grid-column:2;padding-bottom:.2rem;}
-  .concert-badge{
-    grid-row:2;grid-column:1 / -1;
-    display:inline-flex;align-items:center;
-    width:auto;align-self:auto;
-    font-size:.58rem;padding:.3rem .7rem;letter-spacing:1.5px;
-    margin-left:calc(56px + .8rem);
-  }
-  .concert-date .day{font-size:1.6rem;}
-  .concert-date .month{font-size:.58rem;letter-spacing:2px;}
-  .concert-date .year{font-size:.56rem;}
-  .concert-info h3{font-size:.95rem;line-height:1.3;margin-bottom:.3rem;}
-  .concert-info p{font-size:.76rem;}
-  .concert-info .lieu{font-size:.68rem;letter-spacing:.5px;}
-  .concert-info .prog{font-size:.72rem;}
-}
-@media(max-width:380px){
-  .concert-badge{margin-left:0;}
-}
-
-.affiche-wrap{margin-top:3rem;text-align:center;}
-.affiche-wrap img{max-width:340px;width:100%;border-radius:4px;box-shadow:0 20px 60px rgba(45,79,114,0.18);border:1px solid rgba(45,79,114,0.10);}
-@media(max-width:480px){
-  .affiche-wrap{margin-top:2rem;}
-  .affiche-wrap img{max-width:100%;}
-  .affiche-wrap > div{flex-direction:column;align-items:center !important;gap:1rem !important;}
-}
-
-/* ─── ARCHIVE LINK ─── */
-.archive-banner{
-  text-align:center;margin-top:0;padding:3rem 5%;
-  background:var(--light);border-top:1px solid rgba(45,79,114,0.1);
-}
-@media(max-width:480px){
-  .archive-banner{padding:2rem 5%;}
-  .archive-banner .btn{display:inline-flex;padding:.85rem 1.5rem;}
-}
-
-/* ─── CONTACT ─── */
-#contact{background:var(--white);}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
-.c-link{
-  display:flex;align-items:center;gap:.8rem;
-  color:var(--gray);text-decoration:none;font-size:.85rem;
-  transition:color .3s;margin-bottom:.7rem;
-  min-height:44px;
-}
-.c-link:hover,.c-link:active{color:var(--teal);}
-.social-links{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem;}
-.soc-btn{
-  display:flex;align-items:center;gap:.5rem;
-  padding:.7rem 1.2rem;min-height:44px;
-  border:1px solid var(--teal);color:var(--teal);
-  text-decoration:none;font-size:.72rem;letter-spacing:1px;
-  transition:all .3s;-webkit-tap-highlight-color:transparent;
-}
-.soc-btn:hover,.soc-btn:active{background:var(--teal);color:#ffffff;}
-.form-group{margin-bottom:1rem;}
-.form-group label{display:block;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:.4rem;}
-.form-group input,.form-group textarea,.form-group select{
-  width:100%;background:var(--light);border:1px solid rgba(45,79,114,0.2);
-  padding:.85rem 1rem;font-family:'Montserrat',sans-serif;font-size:16px;
-  color:var(--dark);outline:none;transition:border-color .3s;resize:vertical;
-  appearance:none;-webkit-appearance:none;border-radius:0;
-}
-.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--teal);}
-.form-group textarea{min-height:110px;}
-.select-wrapper{position:relative;}
-.select-wrapper::after{
-  content:'▾';position:absolute;right:1rem;top:50%;transform:translateY(-50%);
-  color:var(--teal);pointer-events:none;font-size:.9rem;
-}
-.btn-submit{
-  padding:.95rem 2rem;min-height:48px;width:100%;
-  background:var(--teal);border:none;color:#ffffff;
-  font-family:'Montserrat',sans-serif;font-size:.75rem;
-  letter-spacing:2px;text-transform:uppercase;cursor:pointer;
-  transition:background .3s;-webkit-tap-highlight-color:transparent;
-}
-.btn-submit:hover,.btn-submit:active{background:var(--teal2);}
-
-@media(max-width:768px){
-  .contact-grid{grid-template-columns:1fr;gap:2.5rem;}
-}
-@media(max-width:480px){
-  .c-link{font-size:.82rem;}
-  .soc-btn{flex:1;min-width:calc(50% - .4rem);justify-content:center;}
-}
-
-/* ─── FOOTER ─── */
-footer{
-  background:var(--dark);color:rgba(232,237,242,0.4);
-  text-align:center;padding:2.5rem 1.5rem;
-  font-size:.7rem;letter-spacing:1px;
-  border-top:1px solid rgba(143,168,184,0.1);
-  padding-bottom:calc(2.5rem + env(safe-area-inset-bottom));
-}
-footer span{color:var(--accent);}
-.footer-social{display:flex;justify-content:center;gap:1.5rem;margin-bottom:1rem;flex-wrap:wrap;}
-.footer-social a{
-  color:rgba(232,237,242,0.4);text-decoration:none;
-  font-size:.7rem;letter-spacing:1px;transition:color .3s;
-  padding:.3rem 0;min-height:36px;display:flex;align-items:center;
-}
-.footer-social a:hover,.footer-social a:active{color:var(--accent);}
-@media(max-width:480px){
-  .footer-social{gap:.8rem 1.2rem;}
-  footer{font-size:.62rem;padding:2rem 1rem;padding-bottom:calc(2rem + env(safe-area-inset-bottom));}
-  .footer-social a{font-size:.62rem;}
-}
-
-/* ─── COPY BUTTON ─── */
-.copy-btn{
-  margin-left:.5rem;padding:.3rem .75rem;
-  border:1px solid var(--teal);background:transparent;color:var(--teal);
-  font-family:'Montserrat',sans-serif;font-size:.62rem;
-  letter-spacing:2px;text-transform:uppercase;cursor:pointer;
-  transition:all .25s;min-height:36px;white-space:nowrap;
-}
-.copy-btn:active{background:var(--teal);color:#fff;}
-
-/* ─── SAFE AREA ─── */
-@supports(padding:max(0px)){
-  nav{padding-left:max(5%, env(safe-area-inset-left));padding-right:max(5%, env(safe-area-inset-right));}
-  section{
-    padding-left:max(5%, env(safe-area-inset-left));
-    padding-right:max(5%, env(safe-area-inset-right));
-  }
-}
-</style>
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Quintette Atout Vent">
+<meta property="og:title" content="Quintette Atout Vent — Musique de chambre au Havre">
+<meta property="og:description" content="Le Quintette Atout Vent est un ensemble de musique de chambre basé au Havre, dédié au répertoire du quintette à vent : flûte, hautbois, clarinette, cor et basson. Concerts en Normandie, participation libre.">
+<meta property="og:url" content="https://quintetteatoutvent.github.io/">
+<meta property="og:image" content="https://quintetteatoutvent.github.io/assets/img/affiche-temple.webp">
+<meta property="og:image:alt" content="Affiche d’un concert du Quintette Atout Vent, ensemble de musique de chambre au Havre">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicGroup", "name": "Quintette Atout Vent", "url": "https://quintetteatoutvent.github.io/", "genre": "Musique de chambre", "foundingDate": "2024", "foundingLocation": {"@type": "Place", "name": "Le Havre"}, "email": "atoutvent76@gmail.com", "description": "Ensemble de musique de chambre dédié au répertoire du quintette à vent : flûte, hautbois, clarinette, cor et basson.", "sameAs": ["https://www.instagram.com/atout_vent_quintette", "https://www.facebook.com/quintette.atout.vent"], "member": [{"@type": "OrganizationRole", "member": {"@type": "Person", "name": "Nicolas Venault"}, "roleName": "Cor · Fondateur"}, {"@type": "OrganizationRole", "member": {"@type": "Person", "name": "Elsa Le Roux"}, "roleName": "Basson"}, {"@type": "OrganizationRole", "member": {"@type": "Person", "name": "Lucile Leconte"}, "roleName": "Flûte"}, {"@type": "OrganizationRole", "member": {"@type": "Person", "name": "Elisabeth Lecoq"}, "roleName": "Hautbois & Piano"}, {"@type": "OrganizationRole", "member": {"@type": "Person", "name": "Emmanuel Battaglia"}, "roleName": "Clarinette & Arrangements"}]}</script>
 </head>
-<body data-barba="wrapper">
-
-<svg id="cursor-arrow" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M2 2L2 20L7.5 14.5L11 21L13.5 20L10 13.5L17 13.5L2 2Z" fill="#2d4f72" stroke="#1a2d4a" stroke-width="1"/>
-</svg>
-<svg id="cursor-hand" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M8 12V4a2 2 0 0 1 4 0v8" stroke="#2d4f72" stroke-width="1.5" stroke-linecap="round"/>
-  <path d="M12 12V9a2 2 0 0 1 4 0v3" stroke="#2d4f72" stroke-width="1.5" stroke-linecap="round"/>
-  <path d="M16 12v-1a2 2 0 0 1 4 0v5c0 4-3 7-7 7H9a7 7 0 0 1-7-7v-3a2 2 0 0 1 4 0" stroke="#2d4f72" stroke-width="1.5" stroke-linecap="round"/>
-  <path d="M6 13V7a2 2 0 0 1 2-2" stroke="#2d4f72" stroke-width="1.5" stroke-linecap="round"/>
-  <path fill="#2d4f72" fill-opacity="0.15" d="M8 12V4a2 2 0 0 1 4 0v8h4V9a2 2 0 0 1 4 0v8c0 4-3 7-7 7H9a7 7 0 0 1-7-7v-3a2 2 0 0 1 4 0v3H8V12z"/>
-</svg>
-
-<div class="transition-overlay"></div>
-
-<nav>
-  <a href="#" class="logo">
-    <img class="logo-img" src="logo atout vent.svg" alt="Logo Quintette Atout Vent" width="50" height="50">
-    <div class="logo-text">Atout Vent<span>Quintette</span></div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#about">L'ensemble</a></li>
-    <li><a href="#membres">Les Musiciens</a></li>
-    <li><a href="#agenda">L'Agenda</a></li>
-    <li><a href="presse.html" style="color:#fff;border-bottom:1px solid rgba(255,255,255,0.5);">Presse</a></li>
-    <li><a href="#contact">Nous contacter</a></li>
-  </ul>
-  <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="index.html" aria-label="Quintette Atout Vent — accueil">
+      <img class="brand__mark" src="assets/img/logo.svg" alt="" width="40" height="40">
+      <span class="brand__name">Atout Vent<small>Quintette</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Navigation principale"><a href="index.html#ensemble">L’ensemble</a><a href="index.html#musiciens">Les musiciens</a><a href="index.html#agenda">Agenda</a><a href="archives.html">Archives</a><a href="presse.html">La Gazette</a><a href="index.html#contact">Contact</a></nav>
+    <button class="burger" aria-expanded="false" aria-controls="drawer" aria-label="Ouvrir le menu"><i></i><i></i></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Menu">
+  <a href="index.html#ensemble" style="--i:0">L’ensemble</a><a href="index.html#musiciens" style="--i:1">Les musiciens</a><a href="index.html#agenda" style="--i:2">Agenda</a><a href="archives.html" style="--i:3">Archives</a><a href="presse.html" style="--i:4">La Gazette</a><a href="index.html#contact" style="--i:5">Contact</a>
+  <div class="drawer__social"><a href="https://www.instagram.com/atout_vent_quintette" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/quintette.atout.vent" target="_blank" rel="noopener noreferrer">Facebook</a></div>
 </nav>
 
-<nav class="nav-drawer" id="nav-drawer" aria-hidden="true" role="dialog" aria-modal="true">
-  <a href="#about" class="drawer-link">L'ensemble</a>
-  <a href="#membres" class="drawer-link">Les Musiciens</a>
-  <a href="#agenda" class="drawer-link">L'Agenda</a>
-  <a href="presse.html" class="drawer-link">Presse</a>
-  <a href="#contact" class="drawer-link">Nous contacter</a>
-  <div class="nav-drawer-sub">
-    <a href="https://www.instagram.com/atout_vent_quintette" target="_blank" rel="noopener noreferrer">📷 Instagram</a>
-    <a href="https://www.facebook.com/quintette.atout.vent" target="_blank" rel="noopener noreferrer">👤 Facebook</a>
+<main id="main">
+
+<header class="hero">
+  <div class="hero__in">
+    <img class="hero__mark rise" style="--d:0" src="assets/img/logo.svg" alt="Monogramme AV du Quintette Atout Vent" width="128" height="128">
+    <p class="eyebrow rise" style="--d:1">Musique de chambre · Le Havre · Depuis 2024</p>
+    <h1 class="rise" style="--d:2">Atout Vent<span>Quintette</span></h1>
+    <p class="lead rise" style="--d:3">Un ensemble dédié au répertoire du quintette à vent, au service d’un large public.</p>
+    <div class="hero__actions rise" style="--d:4">
+      <a class="btn btn--solid" href="#agenda">Prochains concerts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="#musiciens">Rencontrer les musiciens</a>
+    </div>
+    <ul class="instruments rise" style="--d:5" aria-label="Les cinq instruments">
+      <li>Flûte</li><li>Hautbois</li><li>Clarinette</li><li>Cor</li><li>Basson</li>
+    </ul>
   </div>
-</nav>
+  <svg class="staff" viewBox="0 0 1600 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4H1600M0 15H1600M0 26H1600M0 37H1600M0 44H1600"/></svg>
+</header>
 
-<main data-barba="container" data-barba-namespace="home">
-
-<!-- ═══ HERO ═══ -->
-<section id="hero">
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-orn"></div>
-    <p class="hero-tag">Musique de chambre · Le Havre · Fondé en 2024</p>
-    <h1>Atout Vent<em>Quintette</em></h1>
-    <p class="hero-desc">Un ensemble de musique de chambre dédié au répertoire du quintette à vent — flûte, hautbois, clarinette, cor &amp; basson — au service d'un large public.</p>
-    <div class="hero-btns">
-      <a href="#agenda" class="btn filled">Prochain concert</a>
-      <a href="#membres" class="btn">Découvrir les musiciens</a>
+<section class="about" id="ensemble">
+  <div class="wrap">
+    <div class="about__grid">
+      <blockquote class="about__quote reveal">« Flûte, hautbois, clarinette, cor et basson — <em>cinq voix, un seul souffle.</em> »</blockquote>
+      <div class="about__text reveal" style="--i:1">
+        <p class="eyebrow">L’ensemble</p>
+        <p>Fondé au <strong>Havre en 2024</strong> sous l’impulsion de <strong>Nicolas Venault</strong>, le Quintette Atout Vent est un ensemble de musique de chambre qui porte un immense intérêt au répertoire du quintette à vent, formation trop souvent méconnue du grand public.</p>
+        <p>L’ensemble cherche à amener un large public à la musique de chambre et à instaurer avec lui une relation étroite et chaleureuse. Ses cinq membres sont issus de formations classiques : amateurs avertis et professionnel.</p>
+      </div>
+    </div>
+    <div class="facts reveal" style="--i:2">
+      <div class="fact"><b>2024</b><span>Naissance de l’ensemble, au Havre</span></div>
+      <div class="fact"><b>5</b><span>Musiciens, cinq instruments à vent</span></div>
+      <div class="fact"><b>Libre</b><span>Participation à l’issue de chaque concert</span></div>
     </div>
   </div>
-  <div class="scroll-dot"></div>
 </section>
 
-<!-- ═══ ABOUT ═══ -->
-<section id="about">
-  <div class="si">
-    <div class="about-grid">
-      <img src="https://raw.githubusercontent.com/atoutvent76-ux/quintette-atout-vent/main/logo%20atout%20vent.svg" alt="Logo officiel Quintette Atout Vent">
+<section class="players" id="musiciens">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Les musiciens</p>
+      <h2>Cinq artistes, un ensemble</h2>
+      <p class="lead">Glissez pour parcourir les portraits — ou utilisez les flèches de votre clavier.</p>
+    </div>
+    <div class="carousel reveal" data-carousel role="region" aria-roledescription="carrousel" aria-label="Les cinq musiciens" tabindex="0">
+      <div class="viewport">
+        <div class="track">
+        <article class="slide" role="group" aria-roledescription="diapositive" aria-label="1 sur 5">
+          <div class="slide__img"><img src="assets/img/nicolas.webp" alt="Nicolas Venault, cor et fondateur du Quintette Atout Vent" width="900" height="1200" loading="eager" draggable="false"></div>
+          <div class="slide__body">
+            <span class="slide__num" aria-hidden="true">01</span>
+            <p class="slide__role">Cor · Fondateur</p>
+            <h3 class="slide__name">Nicolas Venault</h3>
+            <p class="slide__bio">Originaire de Châlons-en-Champagne, formé auprès de Patrice Petitdidier à Gennevilliers et à la musique militaire de Versailles. 1er cor à l’Orchestre d’Harmonie du Havre, membre de l’Orchestre Symphonique de la Pointe de Caux (2020–2023).</p>
+          </div>
+        </article>
+        <article class="slide" role="group" aria-roledescription="diapositive" aria-label="2 sur 5">
+          <div class="slide__img"><img src="assets/img/elsa.webp" alt="Elsa Le Roux, bassoniste du Quintette Atout Vent" width="900" height="1200" loading="lazy" draggable="false"></div>
+          <div class="slide__body">
+            <span class="slide__num" aria-hidden="true">02</span>
+            <p class="slide__role">Basson</p>
+            <h3 class="slide__name">Elsa Le Roux</h3>
+            <p class="slide__bio">Élève de Michel Denize au conservatoire du Havre, perfectionnée à Paris et Gennevilliers. Ancienne membre de l’orchestre régional des jeunes de Normandie. 1er basson à l’Orchestre Symphonique de la Pointe de Caux, membre du trio d’anches Divertimento.</p>
+          </div>
+        </article>
+        <article class="slide" role="group" aria-roledescription="diapositive" aria-label="3 sur 5">
+          <div class="slide__img"><img src="assets/img/lucile.webp" alt="Lucile Leconte, flûtiste du Quintette Atout Vent" width="900" height="1200" loading="lazy" draggable="false"></div>
+          <div class="slide__body">
+            <span class="slide__num" aria-hidden="true">03</span>
+            <p class="slide__role">Flûte</p>
+            <h3 class="slide__name">Lucile Leconte</h3>
+            <p class="slide__bio">Elle a étudié auprès de Kouchyar Shahroudi au Conservatoire du Havre, puis de Jean-Christophe Falala au Conservatoire de Rouen où elle a validé une licence de musicien-interprète. Elle a ensuite intégré le Cefedem de Normandie, où elle a obtenu son Diplôme d’État de professeur de musique en 2025.</p>
+          </div>
+        </article>
+        <article class="slide" role="group" aria-roledescription="diapositive" aria-label="4 sur 5">
+          <div class="slide__img"><img src="assets/img/elisabeth.webp" alt="Elisabeth Lecoq, hautboïste et pianiste du Quintette Atout Vent" width="900" height="900" loading="lazy" draggable="false"></div>
+          <div class="slide__body">
+            <span class="slide__num" aria-hidden="true">04</span>
+            <p class="slide__role">Hautbois &amp; Piano</p>
+            <h3 class="slide__name">Elisabeth Lecoq</h3>
+            <p class="slide__bio">Pianiste professionnelle (soliste, concertiste, professeure), tournée vers le hautbois en 2012. Fondatrice du trio d’anches Divertimento. 1er hautbois solo à l’Orchestre Symphonique de la Pointe de Caux.</p>
+          </div>
+        </article>
+        <article class="slide" role="group" aria-roledescription="diapositive" aria-label="5 sur 5">
+          <div class="slide__img"><img src="assets/img/emmanuel.webp" alt="Emmanuel Battaglia, clarinettiste et arrangeur du Quintette Atout Vent" width="900" height="1200" loading="lazy" draggable="false"></div>
+          <div class="slide__body">
+            <span class="slide__num" aria-hidden="true">05</span>
+            <p class="slide__role">Clarinette &amp; Arrangements</p>
+            <h3 class="slide__name">Emmanuel Battaglia</h3>
+            <p class="slide__bio">Formé au conservatoire de Notre-Dame-de-Gravenchon avec Jean-Luc Lample et Dominique Vidal. Incorporé à la musique militaire d’Angers. Arrangeur pour l’ensemble. Clarinettiste à l’Orchestre Symphonique Pointe de Caux et à l’Orchestre d’Harmonie de Lillebonne.</p>
+          </div>
+        </article>
+        </div>
+      </div>
+      <div class="carousel__bar">
+        <div class="dots" role="group" aria-label="Choisir un musicien">
+          <button class="dot" aria-label="Nicolas Venault" aria-current="true"></button><button class="dot" aria-label="Elsa Le Roux" aria-current="false"></button><button class="dot" aria-label="Lucile Leconte" aria-current="false"></button><button class="dot" aria-label="Elisabeth Lecoq" aria-current="false"></button><button class="dot" aria-label="Emmanuel Battaglia" aria-current="false"></button>
+        </div>
+        <p class="counter" aria-hidden="true"><b id="cur-num">01</b> / 05</p>
+        <div class="arrows">
+          <button class="arrow" data-prev aria-label="Musicien précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="arrow" data-next aria-label="Musicien suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="agenda" id="agenda">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Agenda</p>
+      <h2>Prochains concerts</h2>
+    </div>
+    <!-- Pour ajouter un concert : dupliquez la carte ci-dessous, changez l’icône ou la date, le lieu et le programme. -->
+    <div class="agenda__card reveal" style="--i:1">
+      <div class="agenda__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
       <div>
-        <p class="s-tag">L'ensemble</p>
-        <h2 class="s-title">L'histoire du Quintette Atout Vent</h2>
-        <div class="s-line"></div>
-        <p style="color:var(--gray);line-height:1.9;margin-bottom:.9rem;font-weight:300;font-size:.9rem;">Fondé au <strong>Havre en 2024</strong> sous l'impulsion de <strong>Nicolas Venault</strong>, le Quintette Atout Vent est un ensemble de musique de chambre qui porte un immense intérêt au répertoire du quintette à vent, formation trop souvent méconnue du grand public.</p>
-        <p style="color:var(--gray);line-height:1.9;margin-bottom:.9rem;font-weight:300;font-size:.9rem;">L'ensemble cherche à amener un large public à la musique de chambre et à instaurer avec lui une relation étroite et chaleureuse. Ses 5 membres sont issus de formations classiques, amateurs avertis et professionnel.</p>
-        <p style="color:var(--gray);line-height:1.9;font-weight:300;font-size:.9rem;"><em style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--teal);">Flûte, hautbois, clarinette, cor et basson — cinq voix, un seul souffle.</em></p>
+        <h3>Les prochaines dates arrivent bientôt</h3>
+        <p>Les concerts sont annoncés en priorité sur nos réseaux. Vous souhaitez accueillir l’ensemble dans votre commune ou votre association ? Écrivez-nous.</p>
+      </div>
+      <div class="agenda__links">
+        <a class="btn btn--accent" href="#contact">Demander un concert</a>
+        <a class="btn" href="https://www.instagram.com/atout_vent_quintette" target="_blank" rel="noopener noreferrer">Suivre sur Instagram</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ MEMBRES ═══ -->
-<section id="membres">
-  <div class="si">
-    <p class="s-tag">Les musiciens</p>
-    <h2 class="s-title">Cinq artistes, un ensemble</h2>
-    <div class="s-line"></div>
-    <div class="carrousel">
-      <div class="carrousel-track" id="track">
-        <div class="slide">
-          <div class="slide-img"><img src="https://raw.githubusercontent.com/atoutvent76-ux/quintette-atout-vent/main/Nicolas.png" alt="Nicolas Venault, cor et fondateur du Quintette Atout Vent" loading="lazy"></div>
-          <div class="slide-content">
-            <div class="slide-num">01</div>
-            <p class="slide-inst">Cor · Fondateur</p>
-            <h3 class="slide-name">Nicolas Venault</h3>
-            <div class="slide-line"></div>
-            <p class="slide-bio">Originaire de Châlons-en-Champagne, formé auprès de Patrice Petitdidier à Gennevilliers et à la musique militaire de Versailles. 1er cor à l'Orchestre d'Harmonie du Havre, membre de l'Orchestre Symphonique de la Pointe de Caux (2020–2023).</p>
-          </div>
-        </div>
-        <div class="slide">
-          <div class="slide-img"><img src="https://raw.githubusercontent.com/atoutvent76-ux/quintette-atout-vent/main/aelsa.png" alt="Elsa Le Roux, bassoniste du Quintette Atout Vent" loading="lazy"></div>
-          <div class="slide-content">
-            <div class="slide-num">02</div>
-            <p class="slide-inst">Basson</p>
-            <h3 class="slide-name">Elsa Le Roux</h3>
-            <div class="slide-line"></div>
-            <p class="slide-bio">Élève de Michel Denize au conservatoire du Havre, perfectionnée à Paris et Gennevilliers. Ancienne membre de l'orchestre régional des jeunes de Normandie. 1er basson à l'Orchestre Symphonique de la Pointe de Caux, membre du trio d'anches Divertimento.</p>
-          </div>
-        </div>
-        <div class="slide">
-          <div class="slide-img"><img src="https://raw.githubusercontent.com/atoutvent76-ux/quintette-atout-vent/main/lucile%20(2).png" alt="Lucile Leconte, flûtiste du Quintette Atout Vent" loading="lazy"></div>
-          <div class="slide-content">
-            <div class="slide-num">03</div>
-            <p class="slide-inst">Flûte</p>
-            <h3 class="slide-name">Lucile Leconte</h3>
-            <div class="slide-line"></div>
-            <p class="slide-bio">Elle a étudié auprès de Kouchyar Shahroudi au Conservatoire du Havre, puis de Jean-Christophe Falala au Conservatoire de Rouen où elle a validé une licence de musicien-interprète. Elle a ensuite intégré le Cefedem de Normandie, où elle a obtenu son Diplôme d'État de professeur de musique en 2025.</p>
-          </div>
-        </div>
-        <div class="slide">
-          <div class="slide-img"><img src="https://raw.githubusercontent.com/atoutvent76-ux/quintette-atout-vent/main/658924878_1598234811673176_1117676698633538349_n.jpg" alt="Elisabeth Lecoq, hautboïste et pianiste du Quintette Atout Vent" loading="lazy"></div>
-          <div class="slide-content">
-            <div class="slide-num">04</div>
-            <p class="slide-inst">Hautbois &amp; Piano</p>
-            <h3 class="slide-name">Elisabeth Lecoq</h3>
-            <div class="slide-line"></div>
-            <p class="slide-bio">Pianiste professionnelle (soliste, concertiste, professeure), tournée vers le hautbois en 2012. Fondatrice du trio d'anches Divertimento. 1er hautbois solo à l'Orchestre Symphonique de la Pointe de Caux.</p>
-          </div>
-        </div>
-        <div class="slide">
-          <div class="slide-img"><img src="https://raw.githubusercontent.com/atoutvent76-ux/quintette-atout-vent/main/Emmanuel.png" alt="Emmanuel Battaglia, clarinettiste et arrangeur du Quintette Atout Vent" loading="lazy"></div>
-          <div class="slide-content">
-            <div class="slide-num">05</div>
-            <p class="slide-inst">Clarinette &amp; Arrangements</p>
-            <h3 class="slide-name">Emmanuel Battaglia</h3>
-            <div class="slide-line"></div>
-            <p class="slide-bio">Formé au conservatoire de Notre-Dame-de-Gravenchon avec Jean-Luc Lample et Dominique Vidal. Incorporé à la musique militaire d'Angers. Arrangeur pour l'ensemble. Clarinettiste à l'Orchestre Symphonique Pointe de Caux et à l'Orchestre d'Harmonie de Lillebonne.</p>
-          </div>
-        </div>
-      </div>
+<section class="archive-teaser">
+  <div class="wrap teaser">
+    <div class="teaser__text reveal">
+      <p class="eyebrow">Archives</p>
+      <h2>Nos précédents concerts</h2>
+      <p class="lead">Pierre et le Loup, Casse-Noisette, l’église de Sandouville, l’abbaye de Graville… retrouvez les affiches et les programmes.</p>
+      <a class="btn btn--solid" href="archives.html">Parcourir les archives <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-    <div class="carr-nav">
-      <div class="carr-dots" id="dots">
-        <div class="dot active" onclick="goTo(0)"></div>
-        <div class="dot" onclick="goTo(1)"></div>
-        <div class="dot" onclick="goTo(2)"></div>
-        <div class="dot" onclick="goTo(3)"></div>
-        <div class="dot" onclick="goTo(4)"></div>
-      </div>
-      <div class="carr-counter"><span id="cur-num">01</span> / 05</div>
-      <div class="carr-btns">
-        <button class="carr-btn" onclick="move(-1)" aria-label="Musicien précédent">&#8592;</button>
-        <button class="carr-btn" onclick="move(1)" aria-label="Musicien suivant">&#8594;</button>
-      </div>
-    </div>
+    <a class="teaser__posters reveal" style="--i:1" href="archives.html" aria-label="Voir les archives">
+      <img src="assets/img/affiche-abbaye.webp" alt="" width="1100" height="1556" loading="lazy">
+      <img src="assets/img/affiche-halle.webp" alt="" width="1100" height="1556" loading="lazy">
+      <img src="assets/img/affiche-sandouville.webp" alt="" width="1100" height="1556" loading="lazy">
+    </a>
   </div>
 </section>
 
-<!-- ═══ AGENDA ═══ -->
-<section id="agenda">
-  <div class="si">
-    <p class="s-tag">Agenda</p>
-    <h2 class="s-title">Prochains concerts</h2>
-    <div class="s-line"></div>
-
-    <div class="agenda-list">
-      <div class="concert">
-        <div class="concert-date">
-          <div class="day">14</div>
-          <div class="month">Mai</div>
-          <div class="year">2026</div>
-        </div>
-        <div class="concert-info">
-          <h3>Concert — Le Quintette Atout Vent</h3>
-          <p class="lieu">📍 Temple Protestant</p>
-          <p style="font-size:.8rem;color:var(--gray);margin-top:.3rem;">Dimanche 20 Septembre 2026 · 16h · Participation libre</p>
-          <p class="prog">Mozart · Fauré · Tchaïkovsky · Debussy · Grieg</p>
-        </div>
-        <span class="concert-badge">À venir</span>
+<section class="contact" id="contact">
+  <div class="wrap contact__grid">
+    <div class="reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Nous contacter</h2>
+      <p class="lead" style="margin-top:.8rem">Une question, une demande de concert, un partenariat : nous répondons dans les meilleurs délais.</p>
+      <div class="contact__list">
+        <div class="row"><span><small>E-mail</small>atoutvent76@gmail.com</span><button class="btn" type="button" data-copy="atoutvent76@gmail.com">Copier</button></div>
+        <a class="row" href="https://www.instagram.com/atout_vent_quintette" target="_blank" rel="noopener noreferrer"><span><small>Instagram</small>@atout_vent_quintette</span></a>
+        <a class="row" href="https://www.facebook.com/quintette.atout.vent" target="_blank" rel="noopener noreferrer"><span><small>Facebook</small>Quintette Atout Vent</span></a>
       </div>
     </div>
-
-    <div class="affiche-wrap">
-      <p style="font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:1.2rem;">Affiche &amp; programme</p>
-      <div style="display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;align-items:flex-start;">
-      <img src="Quintette (6).png" alt="Affiche du concert du Quintette Atout Vent" loading="lazy" width="340" height="480">
-<img src="Quintette (8).png" alt="Programme du concert du Quintette Atout Vent" loading="lazy" width="340" height="480">
-      </div>
-    </div>
-
+    <form class="form reveal" style="--i:1" id="contact-form" action="https://formspree.io/f/mpqynown" method="POST">
+      <div class="field"><label for="nom">Nom &amp; prénom</label><input id="nom" name="nom" type="text" placeholder="Votre nom" autocomplete="name" required></div>
+      <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="votre@email.fr" autocomplete="email" inputmode="email" required></div>
+      <div class="field"><label for="type">Type de demande</label>
+        <select id="type" name="type"><option>Demande de concert</option><option>Information</option><option>Partenariat</option><option>Autre</option></select></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Décrivez votre projet…" required></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn--solid" type="submit">Envoyer le message</button>
+    </form>
   </div>
 </section>
-
-<!-- ═══ ARCHIVE ═══ -->
-<div class="archive-banner">
-  <p style="font-size:.8rem;color:var(--gray);margin-bottom:1.5rem;font-weight:300;letter-spacing:1px;">Envie de voir nos précédentes représentations ?</p>
-  <a href="archives.html" class="btn" style="color:var(--teal);border-color:var(--teal);">Découvrir nos précédents concerts</a>
-</div>
-
-<!-- ═══ CONTACT ═══ -->
-<section id="contact">
-  <div class="si">
-    <div class="contact-grid">
-      <div>
-        <p class="s-tag">Contact</p>
-        <h2 class="s-title">Nous contacter</h2>
-        <div class="s-line"></div>
-        <div class="c-link" style="cursor:default;flex-wrap:wrap;gap:.5rem;">
-          <span>✉️ atoutvent76@gmail.com</span>
-          <button class="copy-btn" onclick="navigator.clipboard.writeText('atoutvent76@gmail.com').then(()=>{this.textContent='✓ Copié';setTimeout(()=>this.textContent='Copier',2000)})">Copier</button>
-        </div>
-        <a href="https://www.instagram.com/atout_vent_quintette" target="_blank" rel="noopener noreferrer" class="c-link">📷 @atout_vent_quintette</a>
-        <a href="https://www.facebook.com/quintette.atout.vent" target="_blank" rel="noopener noreferrer" class="c-link">👤 Quintette Atout Vent</a>
-        <div class="social-links">
-          <a href="https://www.instagram.com/atout_vent_quintette" target="_blank" rel="noopener noreferrer" class="soc-btn">📷 Instagram</a>
-          <a href="https://www.facebook.com/quintette.atout.vent" target="_blank" rel="noopener noreferrer" class="soc-btn">👤 Facebook</a>
-        </div>
-      </div>
-      <div>
-        <form id="contact-form" action="https://formspree.io/f/mpqynown" method="POST">
-          <div class="form-group"><label for="nom">Nom &amp; Prénom</label><input type="text" id="nom" name="nom" placeholder="Votre nom" autocomplete="name" required></div>
-          <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="votre@email.fr" autocomplete="email" inputmode="email" required></div>
-          <div class="form-group">
-            <label for="type">Type de demande</label>
-            <div class="select-wrapper">
-              <select id="type" name="type">
-                <option>Demande de concert</option>
-                <option>Information</option>
-                <option>Partenariat</option>
-                <option>Autre</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" placeholder="Décrivez votre projet..." required></textarea></div>
-          <button type="submit" class="btn-submit">Envoyer le message</button>
-          <div id="form-confirm" style="display:none;margin-top:1.5rem;padding:1.2rem 1.5rem;border-left:3px solid var(--teal);background:var(--light);">
-            <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--teal);margin-bottom:.3rem;">Message envoyé ✓</p>
-            <p style="font-size:.8rem;color:var(--gray);font-weight:300;">Merci pour votre message. Nous vous répondrons dans les meilleurs délais.</p>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-social">
-    <a href="https://www.instagram.com/atout_vent_quintette" target="_blank" rel="noopener noreferrer">📷 Instagram</a>
-    <a href="https://www.facebook.com/quintette.atout.vent" target="_blank" rel="noopener noreferrer">👤 Facebook</a>
-    <a href="mailto:atoutvent76@gmail.com">✉️ atoutvent76@gmail.com</a>
-  </div>
-  <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(143,168,184,0.2),transparent);margin-bottom:1.5rem;"></div>
-  © 2026 <span>Quintette Atout Vent</span> · Le Havre, Normandie · Tous droits réservés · <span>Battaglia Laurent</span>
-</footer>
 
 </main>
-
-<script src="https://unpkg.com/@barba/core"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script>
-(function() {
-  "use strict";
-  let cur = 0;
-  const total = 5;
-  const nums = ['01','02','03','04','05'];
-
-  const hamburger = document.getElementById('hamburger');
-  const drawer    = document.getElementById('nav-drawer');
-
-  function openDrawer() {
-    hamburger.classList.add('open');
-    hamburger.setAttribute('aria-expanded','true');
-    drawer.classList.add('open');
-    drawer.setAttribute('aria-hidden','false');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeDrawer() {
-    hamburger.classList.remove('open');
-    hamburger.setAttribute('aria-expanded','false');
-    drawer.classList.remove('open');
-    drawer.setAttribute('aria-hidden','true');
-    document.body.style.overflow = '';
-  }
-  hamburger.addEventListener('click', () => drawer.classList.contains('open') ? closeDrawer() : openDrawer());
-  document.querySelectorAll('.drawer-link').forEach(link => link.addEventListener('click', closeDrawer));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
-
-  function initPageScripts() {
-    const track = document.getElementById('track');
-    if (!track) return;
-    track.style.transform = 'translateX(-' + cur * 100 + '%)';
-
-    let startX = 0, startY = 0, isDragging = false, moved = false;
-    track.addEventListener('touchstart', e => {
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      isDragging = true;
-      moved = false;
-    }, {passive: true});
-    track.addEventListener('touchmove', e => {
-      if (!isDragging) return;
-      const dx = Math.abs(e.touches[0].clientX - startX);
-      const dy = Math.abs(e.touches[0].clientY - startY);
-      if (dy > dx + 5) { isDragging = false; return; }
-      if (dx > 5) moved = true;
-    }, {passive: true});
-    track.addEventListener('touchend', e => {
-      if (!isDragging || !moved) return;
-      const diff = startX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 40) window.move(diff > 0 ? 1 : -1);
-      isDragging = false;
-    }, {passive: true});
-
-    if (window.matchMedia('(max-width:768px)').matches) {
-      let autoTimer = setInterval(() => window.move(1), 4500);
-      track.addEventListener('touchstart', () => clearInterval(autoTimer), {passive:true});
-    }
-
-    updateUI();
-  }
-
-  function updateUI() {
-    const track = document.getElementById('track');
-    if (!track) return;
-    track.style.transform = 'translateX(-' + cur * 100 + '%)';
-    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === cur));
-    const el = document.getElementById('cur-num');
-    if (el) el.textContent = nums[cur];
-  }
-
-  window.move = function(dir) { cur = (cur + dir + total) % total; updateUI(); };
-  window.goTo = function(i)   { cur = i; updateUI(); };
-
-  barba.init({
-    sync: true,
-    transitions: [{
-      name: 'emeraude-transition',
-      async leave() { const done = this.async(); gsap.to('.transition-overlay', {duration:.6, translateY:'0%', ease:'power2.inOut', onComplete:done}); },
-      async enter() {
-        window.scrollTo(0, 0);
-        gsap.to('.transition-overlay', {duration:.6, translateY:'-100%', ease:'power2.inOut', onComplete: () => gsap.set('.transition-overlay', {translateY:'100%'})});
-        initPageScripts();
-      }
-    }]
-  });
-  initPageScripts();
-})();
-</script>
-<script>
-(function(){
-  if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  const arrow = document.getElementById('cursor-arrow');
-  const hand  = document.getElementById('cursor-hand');
-  window.addEventListener('mousemove', e => {
-    arrow.style.left = e.clientX + 'px';
-    arrow.style.top  = e.clientY + 'px';
-    hand.style.left  = e.clientX + 'px';
-    hand.style.top   = e.clientY + 'px';
-  });
-  function bindHover() {
-    document.querySelectorAll('a,button,.carr-btn,.dot,.btn,.soc-btn').forEach(el => {
-      el.addEventListener('mouseenter', () => { arrow.style.display='none'; hand.style.display='block'; });
-      el.addEventListener('mouseleave', () => { arrow.style.display='block'; hand.style.display='none'; });
-    });
-  }
-  bindHover();
-})();
-</script>
+<footer class="foot">
+  <nav aria-label="Liens du pied de page">
+    <a href="https://www.instagram.com/atout_vent_quintette" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.facebook.com/quintette.atout.vent" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a href="mailto:atoutvent76@gmail.com">atoutvent76@gmail.com</a>
+  </nav>
+  © 2026 <strong>Quintette Atout Vent</strong> · Le Havre, Normandie · Tous droits réservés · Site : <strong>Battaglia Laurent</strong>
+</footer>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
