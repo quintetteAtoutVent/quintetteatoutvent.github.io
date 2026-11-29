@@ -203,6 +203,138 @@
     rev.forEach((el) => io.observe(el));
   } else rev.forEach((el) => el.classList.add("in"));
 
+  /* ---------- Lien actif dans la navigation (section visible) ---------- */
+  const spyLinks = $$('.nav__links a[href*="#"]');
+  if (spyLinks.length && "IntersectionObserver" in window) {
+    const owner = new Map();
+    spyLinks.forEach((a) => { const s = document.getElementById(a.hash.slice(1)); if (s) owner.set(s, a); });
+    const top = $(".hero"); if (top && owner.size) owner.set(top, null);   // en haut de page : aucun lien actif
+    const spy = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const a = owner.get(e.target);
+      spyLinks.forEach((l) => l.classList.toggle("is-active", l === a));
+    }), { rootMargin: "-45% 0px -50% 0px" });                   // la section qui traverse le milieu de l'écran
+    owner.forEach((_, s) => spy.observe(s));
+  }
+
+  /* ---------- « Souffle » : la portée qui respire (hero) ----------
+     Cinq lignes de portée, une par instrument (de l'aigu au grave : flûte, hautbois,
+     clarinette, cor, basson). Une même onde les porte — un seul souffle — et chaque
+     voix y ajoute son harmonique, accordée sur un accord parfait (5/2, 2, 3/2, 5/4, 1).
+     Le tout est modulé par une respiration de 6,4 s, la même que les pastilles en CSS. */
+  const cvs = $(".souffle");
+  if (cvs && cvs.getContext) {
+    const ctx = cvs.getContext("2d"), hero = cvs.parentElement;
+    const TAU = Math.PI * 2, BREATH = 6.4;
+    const rand = ((a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; })(2024);
+    const voices = [["--sky", 2.5], ["--gold", 2], ["--red", 1.5], ["--copper", 1.25], ["--blue", 1]]
+      .map(([v, r]) => ({ v, r, ph: rand() * TAU, ph2: rand() * TAU, color: "#888", w: 0 }));
+    const chips = $$(".instruments li");
+    let W = 0, H = 0, dpr = 1, gap = 14, base = 0, amp = 30, raf = 0, last = 0, t0 = performance.now();
+    let visible = true, focus = -1, motes = [];
+    const reduce = reduceMotion();
+
+    // petit ressort (légèrement sous-amorti) pour suivre la souris avec de l'inertie
+    const sp = (x) => ({ x, v: 0, to: x });
+    const ptr = { x: sp(0), y: sp(0), on: sp(0) };
+    const stepSpring = (s, dt, k = 90, c = 14) => { s.v += (k * (s.to - s.x) - c * s.v) * dt; s.x += s.v * dt; };
+
+    const readColors = () => { const cs = getComputedStyle(document.documentElement); voices.forEach((o) => (o.color = cs.getPropertyValue(o.v).trim() || "#888")); };
+    const dark = matchMedia("(prefers-color-scheme: dark)");
+
+    function size() {
+      const r = hero.getBoundingClientRect();
+      W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+      cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gap = Math.max(10, Math.min(16, W * 0.011));
+      const inner = $(".hero__in", hero), cb = inner ? inner.getBoundingClientRect().bottom - r.top : H * 0.75;
+      const room = Math.max(60, H - cb);                         // l'espace libre sous le contenu
+      base = cb + room * 0.52;                                   // la portée ondule dessous, pas derrière le texte
+      amp = Math.max(12, Math.min(44, room * 0.5 - gap * 2 - 10));
+      const n = Math.round(Math.max(14, Math.min(42, W / 36)));
+      motes = Array.from({ length: n }, () => ({ x: rand() * W, o: (rand() - 0.5) * 2, s: 10 + rand() * 22, r: 0.7 + rand() * 1.3, gold: rand() < 0.6, tw: rand() * TAU }));
+      if (reduce) draw(1.3, 1);
+    }
+
+    // hauteur de la ligne i à l'abscisse x, au temps t
+    function lineY(i, x, t, breath) {
+      const u = x / W, o = voices[i];
+      const env = 0.55 + 0.45 * Math.sin(Math.PI * u);                       // les bords bougent moins
+      const common = Math.sin(TAU * (u * 1.05) - t * 0.55) * 0.7 + Math.sin(TAU * u * 0.42 + t * 0.21 + 1.7) * 0.3;
+      const voice = Math.sin(TAU * u * o.r * 1.15 - t * 0.85 * o.r + o.ph) * 0.2 + Math.sin(TAU * u * o.r * 0.5 + t * 0.3 + o.ph2) * 0.08;
+      let y = base + (i - 2) * gap + amp * breath * env * (common + voice);
+      if (ptr.on.x > 0.001) {                                                // la portée s'écarte autour du curseur, comme l'air
+        const dx = (x - ptr.x.x) / (W * 0.13), near = Math.exp(-dx * dx);
+        const dy = (ptr.y.x - base) / (H * 0.3), prox = Math.exp(-dy * dy);
+        y += (i - 2 || (ptr.y.x < base ? 0.5 : -0.5)) * 7 * near * prox * ptr.on.x;
+      }
+      return y;
+    }
+
+    function draw(t, intro) {
+      ctx.clearRect(0, 0, W, H);
+      const breath = 0.45 + 0.55 * (0.5 - 0.5 * Math.cos((TAU * t) / BREATH));   // inspire / expire
+      const step = W > 900 ? 6 : 5, alphaBase = dark.matches ? 0.75 : 0.62;
+      voices.forEach((o, i) => {
+        const p = Math.max(0, Math.min(1, intro * 1.25 - i * 0.06));          // la portée se trace de gauche à droite, voix par voix
+        if (p <= 0) return;
+        const end = W * (1 - Math.pow(1 - p, 3));
+        const dim = focus >= 0 && focus !== i ? 0.45 : 1;
+        // écho fantôme, en léger retard : la trace du souffle
+        ctx.beginPath();
+        for (let x = 0; x <= end; x += step) { const y = lineY(i, x, t - 0.45, breath); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        ctx.strokeStyle = o.color; ctx.globalAlpha = 0.22 * dim; ctx.lineWidth = 1; ctx.stroke();
+        // ligne principale
+        ctx.beginPath();
+        for (let x = 0; x <= end; x += step) { const y = lineY(i, x, t, breath); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        ctx.globalAlpha = Math.min(1, (alphaBase + o.w * 0.35) * dim); ctx.lineWidth = 1.3 + o.w * 1.4; ctx.stroke();
+      });
+      // particules d'air portées par la portée
+      if (intro >= 1) motes.forEach((m) => {
+        const y = lineY(2, m.x, t, breath) + m.o * (gap * 3.2 + 18);
+        ctx.globalAlpha = (0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 1.3 + m.tw))) * breath;
+        ctx.fillStyle = m.gold ? voices[1].color : voices[0].color;
+        ctx.beginPath(); ctx.arc(m.x, y, m.r, 0, TAU); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    function frame(now) {
+      const dt = Math.min((now - last) / 1000, 1 / 20); last = now;
+      const t = (now - t0) / 1000, intro = Math.min(1, Math.max(0, (t - 0.35) / 1.8));
+      stepSpring(ptr.x, dt); stepSpring(ptr.y, dt); stepSpring(ptr.on, dt, 40, 12);
+      voices.forEach((o, i) => (o.w += ((focus === i ? 1 : 0) - o.w) * (1 - Math.exp(-dt * 10))));
+      motes.forEach((m) => { m.x += m.s * dt; if (m.x > W + 4) { m.x = -4; m.o = (rand() - 0.5) * 2; } });
+      draw(t, intro);
+      raf = requestAnimationFrame(frame);
+    }
+    const play = () => { if (reduce || raf || !visible || document.hidden) return; last = performance.now(); raf = requestAnimationFrame(frame); };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+
+    readColors(); size();
+    dark.addEventListener("change", () => { readColors(); if (reduce) draw(1.3, 1); });
+    if ("ResizeObserver" in window) new ResizeObserver(() => size()).observe(hero); else addEventListener("resize", size, { passive: true });
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? play() : stop(); }).observe(hero);
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : play()));
+
+    if (!reduce) {
+      hero.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = hero.getBoundingClientRect();
+        ptr.x.to = e.clientX - r.left; ptr.y.to = e.clientY - r.top; ptr.on.to = 1;
+        if (ptr.on.x < 0.01) { ptr.x.x = ptr.x.to; ptr.y.x = ptr.y.to; }        // pas de glissade depuis le coin
+      });
+      hero.addEventListener("pointerleave", () => (ptr.on.to = 0));
+      // survoler un instrument fait chanter sa ligne
+      chips.forEach((li, i) => {
+        li.addEventListener("pointerenter", () => { focus = i; li.classList.add("is-voice"); });
+        li.addEventListener("pointerleave", () => { if (focus === i) focus = -1; li.classList.remove("is-voice"); });
+      });
+    }
+    play();
+  }
+
   /* ---------- Copie de l'adresse e-mail ---------- */
   $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
     const text = b.dataset.copy;

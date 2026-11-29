@@ -4,3 +4,9 @@ Site du Quintette Atout Vent — HTML/CSS/JS statique, sans dépendance (GitHub 
 
 - `index.html`, `archives.html`, `presse.html`, `404.html`
 - `style.css`, `site.js`, `` (WebP optimisés)
+
+## Palette & animations
+
+- Palette « salle de concert » : porcelaine bleutée, or champagne, carmin, cuivre — une teinte par instrument (tokens en tête de `style.css`, contrastes AA vérifiés en clair et en sombre).
+- Hero : canvas « Souffle » (`site.js`) — cinq lignes de portée qui ondulent sur une même respiration de 6,4 s ; survoler un instrument fait ressortir sa ligne. Se met en pause hors écran / onglet caché, image fixe si « réduire les animations ».
+- Révélations au scroll (titres masqués, affiches qui se dévoilent, éventail d'affiches), barre de progression de lecture, lien de section actif, reflet doré sur les boutons.
