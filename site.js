@@ -30,20 +30,6 @@
     raf = requestAnimationFrame(step);
     return { cancel() { stopped = true; cancelAnimationFrame(raf); }, get value() { return x; }, get velocity() { return v; } };
   }
-  // Suiveur à ressort 2D : interruptible, ne tourne que tant qu'il n'est pas posé (souris, inclinaisons)
-  function follow(apply, k = 170, c = 18) {
-    const s = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 }; let raf = 0, last = 0;
-    const tick = (now) => {
-      const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
-      s.vx += (k * (s.tx - s.x) - c * s.vx) * dt; s.x += s.vx * dt;
-      s.vy += (k * (s.ty - s.y) - c * s.vy) * dt; s.y += s.vy * dt;
-      if (Math.abs(s.tx - s.x) < 0.01 && Math.abs(s.ty - s.y) < 0.01 && Math.abs(s.vx) < 0.05 && Math.abs(s.vy) < 0.05) {
-        s.x = s.tx; s.y = s.ty; s.vx = s.vy = 0; raf = 0; apply(s.x, s.y, true); return;
-      }
-      apply(s.x, s.y, false); raf = requestAnimationFrame(tick);
-    };
-    return { set(tx, ty) { s.tx = tx; s.ty = ty; if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } } };
-  }
   // Où va se poser un geste lancé ? (projection exponentielle d'Apple, v en px/s)
   const project = (v, d = 0.998) => (v / 1000) * d / (1 - d);
   // Résistance progressive au bord (rubber-band)
@@ -91,7 +77,7 @@
   function mount(t) {
     const el = document.createElement("li");
     el.className = "toast"; el.setAttribute("role", "status");
-    el.innerHTML = '<div class="toast__icon"></div><div><div class="toast__title"></div><div class="toast__desc" hidden></div></div><button class="toast__action" type="button" hidden></button><button class="toast__close" aria-label="Fermer la notification"></button>';
+    el.innerHTML = '<div class="toast__icon"></div><div><div class="toast__title"></div><div class="toast__desc" hidden></div></div><button class="toast__close" aria-label="Fermer la notification"></button>';
     $(".toast__close", el).innerHTML = ICONS.close;
     $(".toast__close", el).addEventListener("click", () => dismiss(t.id));
     t.el = el; fill(t);
@@ -109,11 +95,6 @@
     $(".toast__title", el).textContent = t.message;
     const d = $(".toast__desc", el);
     d.hidden = !t.description; d.textContent = t.description || "";
-    // bouton d'action façon Sonner : ferme le toast sauf si onClick appelle e.preventDefault()
-    const act = $(".toast__action", el);
-    act.hidden = !t.action; el.classList.toggle("has-action", !!t.action);
-    act.onclick = t.action ? (e) => { t.action.onClick && t.action.onClick(e); if (!e.defaultPrevented) dismiss(t.id); } : null;
-    if (t.action) act.textContent = t.action.label;
   }
 
   function arm(t) {
@@ -172,10 +153,10 @@
     ensureToaster();
     const existing = o.id != null && list.find((t) => t.id === o.id);
     if (existing) {                                              // même id → mise à jour (loading → success…)
-      Object.assign(existing, { message, type: o.type || existing.type, description: o.description, action: o.action, duration: o.duration ?? 4000, remaining: undefined });
+      Object.assign(existing, { message, type: o.type || existing.type, description: o.description, duration: o.duration ?? 4000, remaining: undefined });
       fill(existing); arm(existing); layout(); return existing.id;
     }
-    const t = { id: o.id ?? ++seq, message, type: o.type || "default", description: o.description, action: o.action, duration: o.duration ?? (o.action ? 6000 : 4000) };
+    const t = { id: o.id ?? ++seq, message, type: o.type || "default", description: o.description, duration: o.duration ?? 4000 };
     mount(t); arm(t); return t.id;
   }
   ["success", "error", "info"].forEach((k) => (toast[k] = (m, o = {}) => toast(m, { ...o, type: k })));
@@ -185,7 +166,7 @@
     const tid = toast.loading(loading, { id: id ?? ++seq });
     Promise.resolve(typeof p === "function" ? p() : p).then(
       (r) => { const s = typeof success === "function" ? success(r) : success; toast.success(s.message || s, { id: tid, description: s.description }); },
-      (e) => { const s = typeof error === "function" ? error(e) : error; toast.error(s.message || s, { id: tid, description: s.description, action: s.action, duration: s.action ? 8000 : 4000 }); }
+      (e) => { const s = typeof error === "function" ? error(e) : error; toast.error(s.message || s, { id: tid, description: s.description }); }
     );
     return tid;
   };
@@ -194,17 +175,8 @@
   /* ---------- Navigation ---------- */
   const nav = $(".nav");
   if (nav) {
-    // la barre se cache quand on descend (on lit), revient dès qu'on remonte
-    let lastY = scrollY;
-    const onScroll = () => {
-      const y = scrollY;
-      nav.classList.toggle("is-scrolled", y > 8);
-      if (y > innerHeight * 0.6 && y > lastY + 6 && !nav.contains(document.activeElement)) nav.classList.add("is-hidden");
-      else if (y < lastY - 6 || y <= innerHeight * 0.6) nav.classList.remove("is-hidden");
-      if (Math.abs(y - lastY) > 6) lastY = y;
-    };
+    const onScroll = () => nav.classList.toggle("is-scrolled", scrollY > 8);
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
-    nav.addEventListener("focusin", () => nav.classList.remove("is-hidden"));
   }
   const burger = $(".burger"), drawer = $(".drawer");
   if (burger && drawer) {
@@ -212,7 +184,6 @@
       burger.setAttribute("aria-expanded", String(open));
       burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
       drawer.classList.toggle("is-open", open);
-      if (open && nav) nav.classList.remove("is-hidden");
       drawer.toggleAttribute("inert", !open);
       document.body.style.overflow = open ? "hidden" : "";
     };
@@ -245,58 +216,6 @@
     }), { rootMargin: "-45% 0px -50% 0px" });                   // la section qui traverse le milieu de l'écran
     owner.forEach((_, s) => spy.observe(s));
   }
-
-  /* ---------- Chiffres clés qui défilent (2000 → 2024, 0 → 5) ---------- */
-  const facts = $(".facts");
-  if (facts && !reduceMotion() && "IntersectionObserver" in window) {
-    const nums = $$(".fact b", facts).filter((b) => /^\d+$/.test(b.textContent.trim()));
-    const ioF = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return; ioF.disconnect();
-      nums.forEach((b, i) => {
-        const to = +b.textContent.trim(), from = to >= 100 ? to - 24 : 0, start = performance.now() + 180 + i * 80, D = 1400;
-        b.textContent = String(from);
-        const tick = (now) => {
-          const p = Math.min(1, Math.max(0, (now - start) / D));
-          b.textContent = String(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 4))));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    ioF.observe(facts);
-  }
-
-  /* ---------- Citation lue mot à mot au fil du scroll (scroll-driven, hors thread principal) ---------- */
-  const quote = $(".about__quote");
-  if (quote && !reduceMotion() && window.CSS && CSS.supports("animation-timeline: view()")) {
-    const walk = (node) => [...node.childNodes].forEach((n) => {
-      if (n.nodeType === 1) return walk(n);
-      if (n.nodeType !== 3 || !n.textContent.trim()) return;
-      const frag = document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach((part) => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) frag.append(part);
-        else { const w = document.createElement("span"); w.className = "w"; w.textContent = part; frag.append(w); }
-      });
-      n.replaceWith(frag);
-    });
-    walk(quote);
-    const words = $$(".w", quote);
-    words.forEach((w, i) => w.style.setProperty("--p", (i / Math.max(1, words.length - 1)).toFixed(3)));
-    quote.classList.add("is-split");
-  }
-
-  /* ---------- Bandeau du répertoire : défilement continu, vitesse constante ---------- */
-  $$(".marquee").forEach((m) => {
-    if (reduceMotion()) return;
-    const list = $("ul", m), items = [...list.children];
-    let guard = 0;
-    while (list.scrollWidth < innerWidth * 1.1 && guard++ < 8) items.forEach((li) => { const c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); list.appendChild(c); });
-    const copy = list.cloneNode(true); copy.setAttribute("aria-hidden", "true"); m.appendChild(copy);
-    m.style.setProperty("--dur", (list.scrollWidth / (+m.dataset.speed || 40)).toFixed(1) + "s");
-    m.classList.add("is-ready");
-    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => m.classList.toggle("is-off", !e.isIntersecting)).observe(m);
-  });
 
   /* ---------- « Souffle » : la portée qui respire (hero) ----------
      Cinq lignes de portée, une par instrument (de l'aigu au grave : flûte, hautbois,
@@ -416,12 +335,22 @@
     play();
   }
 
+  /* ---------- Agenda : on retire les concerts passés, on affiche la carte « bientôt » s'il n'en reste aucun ---------- */
+  const ev = $("#events");
+  if (ev) {
+    const today = new Date().toISOString().slice(0, 10);
+    $$("li", ev).forEach((li) => { if ((li.dataset.date || "9999") < today) li.remove(); });
+    const upcoming = ev.children.length > 0;
+    ev.hidden = !upcoming;
+    const empty = $("#agenda-empty"); if (empty) empty.hidden = upcoming;
+  }
+
   /* ---------- Copie de l'adresse e-mail ---------- */
   $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
     const text = b.dataset.copy;
     try { await navigator.clipboard.writeText(text); }
     catch (_) { const t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove(); }
-    buzz(10); toast.success("Adresse copiée", { description: text, action: { label: "Écrire", onClick: () => (location.href = "mailto:" + text) } });
+    buzz(10); toast.success("Adresse copiée", { description: text });
   }));
 
   /* ---------- Formulaire : loading → succès / erreur (toast.promise) ---------- */
@@ -436,7 +365,7 @@
     toast.promise(req, {
       loading: "Envoi du message…",
       success: () => { form.reset(); buzz(12); return { message: "Message envoyé", description: "Merci ! Nous vous répondons dans les meilleurs délais." }; },
-      error: { message: "L’envoi a échoué", description: "Vérifiez votre connexion ou écrivez-nous à atoutvent76@gmail.com.", action: { label: "Réessayer", onClick: () => form.requestSubmit() } }
+      error: { message: "L’envoi a échoué", description: "Vérifiez votre connexion ou écrivez-nous à atoutvent76@gmail.com." }
     });
   });
 
@@ -504,10 +433,12 @@
     const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
     let current = null, trigger = null, which = "affiche", busy = false, ax = null, ay = null;
 
+    const full = $(".lb__full", lb);
     const show = (kind) => {
       which = kind;
       segBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kind === kind)));
       const src = current.dataset[kind]; if (!src) return;
+      full.href = src;
       img.alt = (kind === "affiche" ? "Affiche — " : "Programme — ") + current.dataset.title;
       img.style.opacity = "0"; img.src = src;
       const done = () => { img.style.transition = "opacity 180ms ease"; img.style.opacity = "1"; };
@@ -520,7 +451,7 @@
       const s = document.createElement("small"); s.textContent = card.dataset.date; title.append(t, s);
       segBtns.forEach((b) => (b.hidden = !card.dataset[b.dataset.kind]));
       $(".seg", lb).style.display = card.dataset.programme ? "" : "none";
-      img.style.transition = "none"; img.src = card.dataset.affiche; img.alt = "Affiche — " + card.dataset.title;
+      full.href = card.dataset.affiche; img.style.transition = "none"; img.src = card.dataset.affiche; img.alt = "Affiche — " + card.dataset.title;
       segBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kind === "affiche"))); which = "affiche";
       lb.showModal(); document.body.style.overflow = "hidden";
       requestAnimationFrame(() => {
