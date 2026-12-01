@@ -856,3 +856,13 @@ section + section::before, .about::before {
   .events li.has-img h3 { font-size: 1.35rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ev__img img { transition: none; } }
+/* Masquer la barre de défilement tout en gardant le scroll actif */
+html, body {
+  scrollbar-width: none;     /* Firefox */
+  -ms-overflow-style: none;  /* Edge / IE */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;             /* Chrome, Safari, Opera */
+}
