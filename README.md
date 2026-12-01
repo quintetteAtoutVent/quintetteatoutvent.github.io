@@ -5,6 +5,10 @@ Site du Quintette Atout Vent — HTML/CSS/JS statique, sans dépendance (GitHub 
 - `index.html`, `archives.html`, `presse.html`, `404.html`
 - `style.css`, `site.js`, `` (WebP optimisés)
 
+## Direction « salle obscure » (déc. 2026)
+
+Thème sombre unique, cinématographique : faisceau de projecteur sur le hero, grain de pellicule et vignettage, verre fumé, filets dorés, portraits éclairés (fond blanc du studio fondu en `multiply`). Titres en Cormorant Garamond, interface en Poppins, texte en Lora. Le calque final de `style.css` (section « REFONTE ») surcharge les tokens ; `prefers-reduced-transparency` et `prefers-contrast` sont gérés.
+
 ## Palette & animations
 
 - Palette « salle de concert » : porcelaine bleutée, or champagne, carmin, cuivre — une teinte par instrument (tokens en tête de `style.css`, contrastes AA vérifiés en clair et en sombre).

@@ -4,8 +4,8 @@
   "lang": "fr",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#f6f8fc",
-  "background_color": "#f6f8fc",
+  "theme_color": "#07090f",
+  "background_color": "#07090f",
   "icons": [
     {
       "src": "/apple-touch-icon.png",
