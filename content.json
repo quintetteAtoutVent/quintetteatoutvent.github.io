@@ -9,7 +9,7 @@
       "details": "mozart",
       "buttonLabel": "reservez now",
       "link": "",
-      "noButton": true
+      "noButton": false
     }
   ],
   "archives": [
@@ -120,5 +120,5 @@
       }
     ]
   },
-  "updated": "2026-12-01T18:41:01.100Z"
+  "updated": "2026-12-01T18:41:56.755Z"
 }
