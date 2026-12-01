@@ -1,6 +1,17 @@
 {
   "version": 1,
-  "events": [],
+  "events": [
+    {
+      "id": "d6e0ob0",
+      "date": "2026-12-15",
+      "time": "16H",
+      "title": "hangar zer0",
+      "details": "mozart",
+      "buttonLabel": "reservez now",
+      "link": "",
+      "noButton": true
+    }
+  ],
   "archives": [
     {
       "id": "affiche-temple",
@@ -108,5 +119,6 @@
         "caption": "Abbaye de Graville — Le Havre"
       }
     ]
-  }
+  },
+  "updated": "2026-12-01T18:41:01.100Z"
 }
