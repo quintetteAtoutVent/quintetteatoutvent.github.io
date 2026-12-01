@@ -533,4 +533,14 @@
       if (e.key === "ArrowLeft" && which === "programme") show("affiche");
     });
   }
+  /* ---------- Mode édition (administrateur) : chargé uniquement sur demande ---------- */
+  const adminSrc = new URL("admin.js", document.currentScript ? document.currentScript.src : location.href).href;
+  const loadAdmin = () => {
+    if (window.__qavAdmin || document.querySelector("script[data-qav-admin]")) return;
+    const s = document.createElement("script"); s.src = adminSrc; s.dataset.qavAdmin = ""; document.body.appendChild(s);
+  };
+  let hasSession = false;
+  try { hasSession = !!(sessionStorage.qav_admin || localStorage.qav_admin); } catch (_) {}
+  if (/[?&]admin(=|&|$)/.test(location.search) || hasSession) loadAdmin();
+  addEventListener("keydown", (e) => { if (e.ctrlKey && e.altKey && e.key.toLowerCase() === "e") { e.preventDefault(); loadAdmin(); } });
 })();

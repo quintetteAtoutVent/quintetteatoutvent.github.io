@@ -171,7 +171,8 @@
         let t = n.tagName.toLowerCase(); t = { b: "strong", i: "em" }[t] || t;
         if (t === "br") { o += "<br>"; continue; }
         const inner = walk(n);
-        if (t === "span" && !n.className) { o += inner; continue; }
+        // un <span> sans classe n'est conservé que dans un titre h1 (ex. « Atout Vent<span>Quintette</span> »)
+        if (t === "span" && !n.className) { o += node.tagName === "H1" ? `<span>${inner}</span>` : inner; continue; }
         if (!/^(strong|em|span|a|small)$/.test(t)) { o += inner; continue; }
         let at = t === "span" ? ` class="${ea(n.className)}"` : "";
         if (t === "a") for (const k of ["href", "target", "rel"]) if (n.getAttribute(k) != null) at += ` ${k}="${ea(n.getAttribute(k))}"`;
