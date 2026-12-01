@@ -41,7 +41,9 @@
       var day = d.getDate(), month = d.toLocaleDateString("fr-FR", { month: "long" });
       var meta = [e.details, e.time].filter(Boolean).join(" · ");
       var btn = !e.noButton ? '<a class="btn" href="' + esc(safeHref(e.link)) + '"' + (/^https?:/i.test(e.link || "") ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + esc(e.buttonLabel || "Réserver") + "</a>" : "";
-      return '<li data-date="' + esc(e.date) + '"><time datetime="' + esc(e.date) + '"><b>' + day + "</b><span>" + esc(month) + "</span></time><div><h3>" + esc(e.title) + "</h3>" + (meta ? "<p>" + inline(meta) + "</p>" : "") + "</div>" + btn + "</li>";
+      var img = safeSrc(e.image);
+      var pic = img ? '<a class="ev__img" href="' + esc(img) + '" target="_blank" rel="noopener noreferrer" aria-label="Agrandir l’affiche — ' + esc(e.title) + '"><img src="' + esc(img) + '" alt="Affiche du concert : ' + esc(e.title) + '" width="' + (e.imageW || 1100) + '" height="' + (e.imageH || 1556) + '" loading="lazy"></a>' : "";
+      return '<li data-date="' + esc(e.date) + '"' + (img ? ' class="has-img"' : "") + ">" + pic + '<time datetime="' + esc(e.date) + '"><b>' + day + "</b><span>" + esc(month) + "</span></time><div><h3>" + esc(e.title) + "</h3>" + (meta ? "<p>" + inline(meta) + "</p>" : "") + "</div>" + btn + "</li>";
     }).join("");
     ol.classList.add("is-ready");
   }
