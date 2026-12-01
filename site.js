@@ -533,23 +533,4 @@
       if (e.key === "ArrowLeft" && which === "programme") show("affiche");
     });
   }
-  /* ---------- Espace admin : chargé seulement pour l'administrateur ----------
-     Entrée discrète : ajouter #admin à l'adresse d'une page. Ensuite, si un jeton est mémorisé
-     dans ce navigateur, la barre d'édition apparaît d'elle-même. Les visiteurs ne téléchargent rien. */
-  (() => {
-    const me = document.currentScript, base = me && me.src ? new URL(".", me.src).href : "/";
-    let loaded = false;
-    const load = () => {
-      if (loaded) return; loaded = true;
-      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = base + "admin.css";
-      const js = document.createElement("script"); js.src = base + "admin.js";
-      document.head.append(css); document.head.append(js);
-    };
-    const wanted = () => {
-      let t = null; try { t = localStorage.getItem("qav-admin-token") || sessionStorage.getItem("qav-admin-token"); } catch (_) {}
-      return !!t || /admin/.test(location.hash + location.search);
-    };
-    if (wanted()) load();
-    addEventListener("hashchange", () => { if (wanted()) load(); });
-  })();
 })();

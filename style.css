@@ -831,3 +831,11 @@ section + section::before, .about::before {
 .slide__img { background: radial-gradient(95% 85% at 50% 38%, color-mix(in srgb, var(--c) 42%, #b3aa95), #0a0c12 100%); }
 .slide__img::after { background: linear-gradient(90deg, transparent 60%, #05070b 100%), linear-gradient(0deg, rgba(5, 7, 11, .3), transparent 35%); }
 @media (max-width: 520px) { .eyebrow { letter-spacing: .16em; gap: .6rem; } .eyebrow::before { width: 1.2rem; } }
+
+/* ---------- Contenu éditable (content.js) : pas de flash de l'ancien HTML pendant le chargement du JSON ---------- */
+.cms [data-cms]:not(.is-ready) { opacity: 0; }
+.cms [data-cms] { transition: opacity 240ms var(--ease-out); }
+.article--solo { grid-template-columns: 1fr; }
+.article--solo .article__body, .article--solo .article__text { max-width: 44rem; }
+.events li p strong { color: var(--fg); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .cms [data-cms] { transition: none; } }

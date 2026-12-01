@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "events": [],
+  "archives": [
+    {
+      "id": "affiche-temple",
+      "title": "Temple Protestant",
+      "date": "2026",
+      "text": "Mozart · Fauré · Tchaïkovski · Debussy · Grieg. Participation libre.",
+      "poster": "affiche-temple.webp",
+      "posterW": 1100,
+      "posterH": 1556,
+      "programme": "programme-temple.webp"
+    },
+    {
+      "id": "affiche-halle",
+      "title": "La Halle au Blé — Gonneville-la-Mallet",
+      "date": "Mai 2026",
+      "text": "Concert à Gonneville-la-Mallet, dans la halle au blé.",
+      "poster": "affiche-halle.webp",
+      "posterW": 1100,
+      "posterH": 1556,
+      "programme": "programme-halle.webp"
+    },
+    {
+      "id": "affiche-abbaye",
+      "title": "Abbaye de Graville",
+      "date": "25 avril 2026",
+      "text": "Concert à l’abbaye de Graville : le quintette Atout Vent fête l’arrivée du printemps.",
+      "poster": "affiche-abbaye.webp",
+      "posterW": 1100,
+      "posterH": 1556,
+      "programme": "programme-abbaye.webp"
+    },
+    {
+      "id": "affiche-sandouville",
+      "title": "Église de Sandouville",
+      "date": "29 mars 2026",
+      "text": "Concert à l’église de Sandouville grâce à l’association La Hêtraie. Un écrin de pierre pour un programme d’exception.",
+      "poster": "affiche-sandouville.webp",
+      "posterW": 1100,
+      "posterH": 1556,
+      "programme": "programme-sandouville.webp"
+    },
+    {
+      "id": "casse-noisette",
+      "title": "Casse-Noisette",
+      "date": "Décembre 2025",
+      "text": "La magie de Tchaïkovski revisitée pour les fêtes de fin d’année. Un voyage enchanté au cœur de l’hiver musical.",
+      "poster": "casse-noisette.webp",
+      "posterW": 1100,
+      "posterH": 1556,
+      "programme": ""
+    },
+    {
+      "id": "pierre-et-le-loup",
+      "title": "Pierre et le Loup",
+      "date": "Saison 2024 — 2025",
+      "text": "Conte musical de Prokofiev adapté pour quintette. Une narration immersive au Havre où chaque instrument incarne un personnage.",
+      "poster": "pierre-et-le-loup.webp",
+      "posterW": 1100,
+      "posterH": 1556,
+      "programme": ""
+    }
+  ],
+  "gazette": {
+    "masthead": {
+      "left": "Édition spéciale",
+      "right": "Normandie 2026",
+      "title": "La Chronique\ndes Vents",
+      "tagline": "« L’excellence musicale havraise »"
+    },
+    "articles": [
+      {
+        "id": "article-1",
+        "source": "Courrier Cauchois",
+        "title": "Le quintette Atout vent a soufflé ses notes dans l’église",
+        "loc": "Sandouville",
+        "paragraphs": [
+          "L’association culturelle La Hêtraie, située à Saint-Romain-de-Colbosc, a proposé dimanche 29 mars un concert de musique classique à l’église de Sandouville, permettant, par la même occasion, aux auditeurs de découvrir l’intérieur de cet édifice religieux.",
+          "Le quintette Atout vent, formé en 2024 au Havre et composé de hautbois, flûte, basson, cor et clarinette, a repris l’ouverture de *La Flûte enchantée* de Mozart. L’ensemble musical a réussi à remplir l’église et à ravir les oreilles de son auditoire.",
+          "L’objectif de ce concert était à la fois d’amener un large public à la musique de chambre et de promouvoir le patrimoine architectural de la région. L’association La Hêtraie propose d’ailleurs régulièrement des manifestations à Saint-Romain-de-Colbosc et dans les communes environnantes — conférences, concerts, visites guidées, biennales de peinture ou de sculpture — visant à mettre en lumière les bijoux architecturaux trop souvent ignorés du plus grand nombre."
+        ],
+        "infoTitle": "",
+        "infoText": "",
+        "image": "presse-sandouville.webp",
+        "imageW": 1100,
+        "imageH": 1316,
+        "imageAlt": "Coupure de presse sur le concert à l’église de Sandouville",
+        "caption": "Concert à l’église de Sandouville — mars 2026"
+      },
+      {
+        "id": "article-2",
+        "source": "Le Havre Infos",
+        "title": "Concert Atout Vent à l’Abbaye de Graville",
+        "loc": "",
+        "paragraphs": [
+          "Le Concert Atout Vent mettra en scène un quintette à vent avec un programme musical célébrant le printemps. Les spectateurs pourront écouter des extraits de *Peer Gynt*, Mozart, Tchaïkovski, Debussy et Fauré.",
+          "Rendez-vous **samedi 25 avril à 15 h 30**. Durée : 1 heure avec entracte.",
+          "Entrée gratuite, avec participation libre en fin de concert au profit d’Atout Vent. Réservations conseillées."
+        ],
+        "infoTitle": "Samedi 25 avril 2026 · 15 h 30",
+        "infoText": "Abbaye de Graville, Le Havre · 1 h avec entracte · Entrée libre",
+        "image": "presse-abbaye.webp",
+        "imageW": 1100,
+        "imageH": 1500,
+        "imageAlt": "Coupure de presse sur le concert à l’abbaye de Graville",
+        "caption": "Abbaye de Graville — Le Havre"
+      }
+    ]
+  }
+}
