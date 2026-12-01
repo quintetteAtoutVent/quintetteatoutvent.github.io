@@ -146,7 +146,7 @@
   }
   // sélecteur d'image : obj[key] = chemin dans le dépôt ; dims facultatives (wKey/hKey)
   function picker(obj, key, o) {
-    const box = h("div", { class: "ed-img" });
+    const box = h("div", { class: "ed-img" + (o.wide ? " wide" : "") });
     const input = h("input", { type: "file", accept: "image/*", hidden: true });
     const draw = () => {
       const path = obj[key], p = pending.get(path);
@@ -201,12 +201,13 @@
         field(e, "details", { label: "Programme / détails", placeholder: "Mozart · Fauré · Debussy — entrée libre", wide: true, hint: "Facultatif. **gras** et *italique* fonctionnent." }),
         h("label", { class: "ed-check wide" }, h("input", { type: "checkbox", checked: !e.noButton, onchange: (ev) => { e.noButton = !ev.target.checked; refreshStatus(); render(false); } }), "Afficher un bouton sur la carte"),
         !e.noButton ? field(e, "buttonLabel", { label: "Texte du bouton", placeholder: "Réserver" }) : null,
-        !e.noButton ? field(e, "link", { label: "Lien du bouton", placeholder: "#contact (par défaut) ou https://…" }) : null));
+        !e.noButton ? field(e, "link", { label: "Lien du bouton", placeholder: "#contact (par défaut) ou https://…" }) : null,
+        picker(e, "image", { label: "Affiche / image à côté du concert (facultatif)", kind: "agenda", name: () => e.title, wKey: "imageW", hKey: "imageH", removable: true, wide: true })));
     return card;
   }
   function panelEvents(root) {
     root.append(head("Agenda", "Les concerts à venir s’affichent sur l’accueil. Les dates passées disparaissent toutes seules du site.", "+ Ajouter un concert", () => {
-      data.events.unshift({ id: uid(), date: "", time: "", title: "", details: "", buttonLabel: "", link: "", noButton: false }); render(); const f = $(".ed-card input"); if (f) f.focus();
+      data.events.unshift({ id: uid(), date: "", time: "", title: "", details: "", buttonLabel: "", link: "", noButton: false, image: "", imageW: 0, imageH: 0 }); render(); const f = $(".ed-card input"); if (f) f.focus();
     }));
     const t = today(), up = data.events.filter((e) => !e.date || e.date >= t).sort((a, b) => (a.date || "0") < (b.date || "0") ? -1 : 1), past = data.events.filter((e) => e.date && e.date < t).sort((a, b) => a.date < b.date ? 1 : -1);
     if (!data.events.length) root.append(h("div", { class: "ed-empty", text: "Aucun concert pour l’instant. Ajoute le prochain !" }));
@@ -214,9 +215,9 @@
     if (past.length) { root.append(h("p", { class: "ed-group", text: "Concerts passés (non affichés sur le site)" })); past.forEach((e) => root.append(eventCard(e))); }
   }
   function archiveEvent(e) {
-    data.archives.unshift({ id: uid(), title: e.title || "Concert", date: e.date ? frDate(e.date) : "", text: e.details || "", poster: "", posterW: 1100, posterH: 1556, programme: "" });
+    data.archives.unshift({ id: uid(), title: e.title || "Concert", date: e.date ? frDate(e.date) : "", text: e.details || "", poster: e.image || "", posterW: e.imageW || 1100, posterH: e.imageH || 1556, programme: "" });
     data.events.splice(data.events.indexOf(e), 1); tab = "archives"; render();
-    toast("Concert déplacé dans les archives.", { sub: "Ajoute son affiche pour qu’il apparaisse sur le site." });
+    toast("Concert déplacé dans les archives.", { sub: (e.image ? "L’affiche a été reprise." : "Ajoute son affiche pour qu’il apparaisse sur le site.") });
   }
 
   function panelArchives(root) {
@@ -273,7 +274,7 @@
   $("#publish").addEventListener("click", async () => {
     const bad = validate(); if (bad) { tab = bad[2]; render(false); toast(bad[1], { kind: "error", sub: "Section : " + bad[0] }); return; }
     const btn = $("#publish"); btn.disabled = true;
-    const used = new Set(); data.archives.forEach((a) => { used.add(a.poster); used.add(a.programme); }); data.gazette.articles.forEach((a) => used.add(a.image));
+    const used = new Set(); data.archives.forEach((a) => { used.add(a.poster); used.add(a.programme); }); data.gazette.articles.forEach((a) => used.add(a.image)); data.events.forEach((e) => used.add(e.image));
     const imgs = [...pending].filter(([p]) => used.has(p)); let n = 0;
     try {
       for (const [path, im] of imgs) {
