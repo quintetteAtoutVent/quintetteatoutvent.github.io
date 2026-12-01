@@ -9,7 +9,7 @@
       "details": "mozart",
       "buttonLabel": "",
       "link": "",
-      "noButton": true,
+      "noButton": false,
       "image": "uploads/agenda-img-mx51vjrl.webp",
       "imageW": 1024,
       "imageH": 1536
@@ -123,5 +123,5 @@
       }
     ]
   },
-  "updated": "2026-12-01T18:49:05.702Z"
+  "updated": "2026-12-01T18:50:18.292Z"
 }
