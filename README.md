@@ -3,7 +3,7 @@
 Site du Quintette Atout Vent — HTML/CSS/JS statique, sans dépendance (GitHub Pages).
 
 - `index.html`, `archives.html`, `presse.html`, `404.html`
-- `style.css`, `site.js`, `admin.js`, images WebP optimisées
+- `style.css`, `site.js`, `` (WebP optimisés)
 
 ## Direction « salle obscure » (déc. 2026)
 
@@ -21,12 +21,15 @@ Dans `index.html`, section `#agenda`, un modèle de `<li data-date="AAAA-MM-JJ">
 
 ## Mode édition (administrateur)
 
-`admin.js` n'est chargé que sur demande : ajouter `?admin` à l'adresse d'une page, ou taper **Ctrl+Alt+E**, ou si une session existe déjà sur l'appareil. Un visiteur ordinaire ne le télécharge jamais.
+Fichiers : `admin.js`, `admin.css` (chargés par `site.js` **uniquement** pour l'administrateur ; les visiteurs ne les téléchargent pas).
 
-1. Créer un jeton GitHub « fine-grained » limité à ce dépôt, permission **Contents : Read and write** (https://github.com/settings/personal-access-tokens/new).
-2. Ouvrir la page voulue avec `?admin`, saisir `utilisateur/depot` et le jeton, puis « Modifier cette page ».
-3. Cliquer sur un texte pour le modifier (gras/italique/liens conservés, Entrée désactivée), cliquer sur une image pour la remplacer (convertie en WebP dans le navigateur). Boutons « Agenda » (page d'accueil) et « Archives » (page archives) pour ajouter, réordonner ou supprimer des concerts.
-4. « Enregistrer » (ou Ctrl+S) crée un seul commit ; GitHub Pages publie en ~1 minute.
+**Sécurité.** Le site étant statique, le verrou est GitHub : on ne peut rien publier sans un jeton d'accès ayant le droit d'écriture sur le dépôt. Le code d'`admin.js` est public mais ne contient aucun secret et ne sert à rien sans jeton.
 
-La sécurité repose sur GitHub : sans jeton autorisé à écrire dans le dépôt, rien ne peut être enregistré.
+**Première connexion.**
+1. Sur GitHub : *Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate*. Dépôt : uniquement `quintetteatoutvent.github.io` ; permission **Contents : Read and write** ; durée limitée (ex. 1 an).
+2. Ouvrir le site avec `#admin` à la fin de l'adresse (ex. `https://quintetteatoutvent.github.io/#admin`), coller le jeton. Cocher « Rester connecté » seulement sur son propre appareil.
+3. Une barre apparaît en bas : **Modifier cette page**.
 
+**Ce qu'on peut faire** (accueil, archives, gazette) : modifier les textes sur place (gras/italique avec Ctrl+B / Ctrl+I) · cliquer une photo ou une affiche pour la remplacer (convertie en WebP) · **Agenda** : ajouter, modifier, supprimer des concerts · **Archives** : ajouter ou supprimer un concert. **Publier** envoie tout en un seul commit ; le site se met à jour en ~1 minute.
+
+**Limites.** Les titres principaux (hero, bandeaux de page) et le texte alternatif des images ne sont pas modifiables ici. Supprimer une carte d'archive ne supprime pas ses images du dépôt. Un jeton révoqué sur GitHub coupe immédiatement l'accès.

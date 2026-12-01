@@ -533,14 +533,23 @@
       if (e.key === "ArrowLeft" && which === "programme") show("affiche");
     });
   }
-  /* ---------- Mode édition (administrateur) : chargé uniquement sur demande ---------- */
-  const adminSrc = new URL("admin.js", document.currentScript ? document.currentScript.src : location.href).href;
-  const loadAdmin = () => {
-    if (window.__qavAdmin || document.querySelector("script[data-qav-admin]")) return;
-    const s = document.createElement("script"); s.src = adminSrc; s.dataset.qavAdmin = ""; document.body.appendChild(s);
-  };
-  let hasSession = false;
-  try { hasSession = !!(sessionStorage.qav_admin || localStorage.qav_admin); } catch (_) {}
-  if (/[?&]admin(=|&|$)/.test(location.search) || hasSession) loadAdmin();
-  addEventListener("keydown", (e) => { if (e.ctrlKey && e.altKey && e.key.toLowerCase() === "e") { e.preventDefault(); loadAdmin(); } });
+  /* ---------- Espace admin : chargé seulement pour l'administrateur ----------
+     Entrée discrète : ajouter #admin à l'adresse d'une page. Ensuite, si un jeton est mémorisé
+     dans ce navigateur, la barre d'édition apparaît d'elle-même. Les visiteurs ne téléchargent rien. */
+  (() => {
+    const me = document.currentScript, base = me && me.src ? new URL(".", me.src).href : "/";
+    let loaded = false;
+    const load = () => {
+      if (loaded) return; loaded = true;
+      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = base + "admin.css";
+      const js = document.createElement("script"); js.src = base + "admin.js";
+      document.head.append(css); document.head.append(js);
+    };
+    const wanted = () => {
+      let t = null; try { t = localStorage.getItem("qav-admin-token") || sessionStorage.getItem("qav-admin-token"); } catch (_) {}
+      return !!t || /admin/.test(location.hash + location.search);
+    };
+    if (wanted()) load();
+    addEventListener("hashchange", () => { if (wanted()) load(); });
+  })();
 })();

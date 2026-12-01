@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Quintette Atout Vent — admin.css
+   Chargé uniquement pour l'administrateur (voir admin.js). Hérite des tokens de style.css.
+   ========================================================================== */
+.adm-bar, .adm-dialog { font-family: "Poppins", system-ui, sans-serif; }
+
+/* Barre flottante */
+.adm-bar {
+  position: fixed; z-index: 2100; left: 50%; bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%); display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; justify-content: center;
+  max-width: calc(100vw - 24px); padding: .5rem; border-radius: 999px;
+  background: rgba(10, 14, 23, .86); border: 1px solid var(--line-strong, rgba(216,182,96,.38));
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .55); color: var(--fg, #f3ede0); font-size: .8rem;
+}
+.adm-bar__status { padding: 0 .6rem; color: var(--muted, #a9b0c0); white-space: nowrap; }
+.adm-bar__status b { color: var(--accent-ink, #e6c978); font-weight: 600; }
+.adm-btn {
+  appearance: none; border: 1px solid var(--glass-edge, rgba(255,255,255,.09)); background: var(--glass, rgba(255,255,255,.045));
+  color: inherit; font: inherit; font-weight: 500; padding: .55rem .95rem; border-radius: 999px; cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease, border-color 160ms ease;
+}
+.adm-btn:hover { background: rgba(255, 255, 255, .09); border-color: var(--line-strong, rgba(216,182,96,.38)); }
+.adm-btn:active { transform: scale(.97); }
+.adm-btn:focus-visible { outline: 2px solid var(--accent, #d8b660); outline-offset: 2px; }
+.adm-btn--solid { background: var(--accent, #d8b660); border-color: transparent; color: #17120a; font-weight: 600; }
+.adm-btn--solid:hover { background: var(--accent-ink, #e6c978); }
+.adm-btn--danger { color: #ff9b8f; }
+.adm-btn[disabled] { opacity: .45; pointer-events: none; }
+
+/* Mode édition : ce qui est modifiable se devine au survol */
+.is-editing [data-adm-text] { outline: 1px dashed transparent; outline-offset: 4px; border-radius: 4px; transition: outline-color 160ms ease; cursor: text; }
+.is-editing [data-adm-text]:hover { outline-color: rgba(216, 182, 96, .5); }
+.is-editing [data-adm-text]:focus { outline: 2px solid var(--accent, #d8b660); background: rgba(216, 182, 96, .06); }
+.is-editing [data-adm-text].is-dirty { outline-color: rgba(120, 200, 150, .65); }
+.is-editing [data-adm-img] { outline: 2px dashed rgba(216, 182, 96, .6); outline-offset: -4px; cursor: pointer; }
+.is-editing [data-adm-img]:hover { filter: brightness(1.12); }
+.is-editing .card__media { cursor: pointer; }
+.adm-card-tools { position: absolute; z-index: 3; top: 8px; right: 8px; display: flex; gap: 6px; }
+.is-editing .card { position: relative; }
+.is-editing .card[data-adm-deleted] { opacity: .3; filter: grayscale(1); }
+.is-editing .card[data-adm-deleted] .adm-card-tools .adm-btn--danger { display: none; }
+
+/* Boîtes de dialogue */
+.adm-dialog {
+  width: min(520px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow: auto; padding: 1.6rem; border-radius: 20px;
+  background: #0d121d; color: var(--fg, #f3ede0); border: 1px solid var(--line-strong, rgba(216,182,96,.38));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .7);
+}
+.adm-dialog::backdrop { background: rgba(3, 5, 9, .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.adm-dialog h2 { font-family: var(--font-display, Georgia, serif); font-size: 2rem; margin: 0 0 .4rem; line-height: 1.05; }
+.adm-dialog p { color: var(--muted, #a9b0c0); font-size: .88rem; line-height: 1.55; margin: 0 0 1rem; }
+.adm-dialog a { color: var(--accent-ink, #e6c978); }
+.adm-field { display: grid; gap: .35rem; margin-bottom: .9rem; font-size: .78rem; color: var(--muted, #a9b0c0); }
+.adm-field input:not([type="checkbox"]), .adm-field textarea {
+  width: 100%; box-sizing: border-box; padding: .7rem .85rem; border-radius: 12px; font: inherit; font-size: .92rem;
+  background: rgba(255, 255, 255, .05); border: 1px solid var(--glass-edge, rgba(255,255,255,.09)); color: var(--fg, #f3ede0);
+}
+.adm-field input:focus, .adm-field textarea:focus { outline: 2px solid var(--accent, #d8b660); outline-offset: 1px; }
+.adm-field textarea { min-height: 4.5rem; resize: vertical; }
+.adm-check { display: flex; align-items: center; gap: .55rem; font-size: .8rem; color: var(--muted, #a9b0c0); margin: 0 0 1rem; }
+.adm-row { display: flex; gap: .6rem; justify-content: flex-end; flex-wrap: wrap; margin-top: 1rem; }
+.adm-err { color: #ff9b8f; font-size: .82rem; min-height: 1.2em; margin: 0 0 .4rem; }
+.adm-list { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .5rem; }
+.adm-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: .7rem; padding: .65rem .8rem; border-radius: 12px;
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--glass-edge, rgba(255,255,255,.09)); font-size: .85rem;
+}
+.adm-list li small { display: block; color: var(--muted, #a9b0c0); }
+.adm-list li.is-past { opacity: .55; }
+.adm-list .adm-btn { padding: .4rem .7rem; font-size: .74rem; }
+.adm-empty { color: var(--muted, #a9b0c0); font-size: .85rem; text-align: center; padding: .8rem 0; }
+
+@media (prefers-reduced-motion: reduce) { .adm-btn, .is-editing [data-adm-text] { transition: none; } }
+@media (max-width: 560px) { .adm-bar { border-radius: 22px; } .adm-bar__status { width: 100%; text-align: center; padding: .1rem 0; } }
