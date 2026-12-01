@@ -1,20 +1,6 @@
 {
   "version": 1,
-  "events": [
-    {
-      "id": "fa9msgc",
-      "date": "2027-09-28",
-      "time": "17H",
-      "title": "hangar zero",
-      "details": "mozart",
-      "buttonLabel": "",
-      "link": "",
-      "noButton": false,
-      "image": "uploads/agenda-img-mx51vjrl.webp",
-      "imageW": 1024,
-      "imageH": 1536
-    }
-  ],
+  "events": [],
   "archives": [
     {
       "id": "affiche-temple",
@@ -123,5 +109,5 @@
       }
     ]
   },
-  "updated": "2026-12-01T18:50:18.292Z"
+  "updated": "2026-12-01T18:56:40.131Z"
 }
