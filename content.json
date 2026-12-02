@@ -82,6 +82,22 @@
     },
     "articles": [
       {
+        "id": "5atvc88",
+        "source": "Courrier Cauchois",
+        "title": "Un Quintette à vent à la chapelle de Grainval",
+        "loc": "Aint Léonard",
+        "paragraphs": [
+          "À l'invitation des Amis de la chapelle de Grainval, le jeune quintette Atout Vent se produira dimanche à la chapelle de Grainval, à Saint-Léonard. Pour un concert de musique de chambre original et envoûtant, le quintette à vent étant une formation peu connue du public.\nFondé au Havre en 2024 sous l'impulsion du corniste Nicolas Venault, Atout Vent, avec la flûtiste Lucile Leconte, le clarinettiste Emmanuel Battaglia, la hautboïste Élisabeth Lecoq et la bassoniste Elsa Le Roux, « cherche à amener un large public à la musique de chambre et à instaurer avec lui une relation étroite et chaleureuse ».\nAu programme, l'ouverture de « La Flûte enchantée » de Wolfgang Amadeus Mozart, « En bateau » de Claude Debussy, des extraits de la « suite N°1 de Peer Gynt » par Edvard Grieg, « La Pavane » de Gabriel Fauré et des extraits du « Casse-Noisette » de Piotr Ilitch Tchaïkovsky."
+        ],
+        "infoTitle": "",
+        "infoText": "",
+        "image": "uploads/presse-un-quintette-a-vent-a-la-chapell-mx6o44fq.webp",
+        "imageW": 764,
+        "imageH": 1058,
+        "imageAlt": "",
+        "caption": ""
+      },
+      {
         "id": "article-1",
         "source": "Courrier Cauchois",
         "title": "Le quintette Atout vent a soufflé ses notes dans l’église",
@@ -119,5 +135,5 @@
       }
     ]
   },
-  "updated": "2026-12-02T21:45:28.834Z"
+  "updated": "2026-12-02T21:58:53.929Z"
 }
